@@ -1,0 +1,1567 @@
+{
+  "tool": "snap",
+  "formatVersion": 1,
+  "createdAt": "2026-11-24T16:51:27.2648937-05:00",
+  "program": {
+    "path": "/root/work/SampleApp/bin/Debug/net8.0/SampleApp.dll",
+    "sha256": "6df7e0c4e7a7e93db0ef3a2d908144e784aab4e5fd201026bc4b17db521dcd3d",
+    "args": []
+  },
+  "git": null,
+  "settings": {
+    "breakpoints": [
+      "Program.cs:43"
+    ],
+    "depth": 3,
+    "frames": 3,
+    "maxChildren": 50,
+    "propertyEval": false
+  },
+  "sources": {
+    "/root/work/SampleApp/Program.cs": "3c85a3d7aaa6639d3707d0f2dfacf0d3ac2b3aaf0cb53c0258135a46813501d9"
+  },
+  "hits": [
+    {
+      "index": 1,
+      "time": "2026-11-24T16:51:27.1814155-05:00",
+      "breakpoint": "Program.cs:43",
+      "location": "Program.cs:43",
+      "threadId": "1441",
+      "frames": [
+        {
+          "level": 0,
+          "function": "SampleApp.Program.ApplyDiscount()",
+          "file": "/root/work/SampleApp/Program.cs",
+          "line": 43,
+          "locals": [
+            {
+              "name": "order",
+              "type": "SampleApp.Order",
+              "value": "{SampleApp.Order}",
+              "children": [
+                {
+                  "name": "Id",
+                  "type": "int",
+                  "value": "1"
+                },
+                {
+                  "name": "Customer",
+                  "type": "string",
+                  "value": "\u0022cust1\u0022"
+                },
+                {
+                  "name": "Items",
+                  "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                  "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                  "count": 2,
+                  "children": [
+                    {
+                      "name": "[0]",
+                      "type": "SampleApp.LineItem",
+                      "value": "{SampleApp.LineItem}",
+                      "children": [
+                        {
+                          "name": "Sku",
+                          "type": "string",
+                          "value": "\u0022A1\u0022"
+                        },
+                        {
+                          "name": "Price",
+                          "type": "decimal",
+                          "value": "9.99"
+                        },
+                        {
+                          "name": "Qty",
+                          "type": "int",
+                          "value": "1"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "[1]",
+                      "type": "SampleApp.LineItem",
+                      "value": "{SampleApp.LineItem}",
+                      "children": [
+                        {
+                          "name": "Sku",
+                          "type": "string",
+                          "value": "\u0022B1\u0022"
+                        },
+                        {
+                          "name": "Price",
+                          "type": "decimal",
+                          "value": "1.50"
+                        },
+                        {
+                          "name": "Qty",
+                          "type": "int",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "ShipTo",
+                  "type": "SampleApp.Address",
+                  "value": "{SampleApp.Address}",
+                  "children": [
+                    {
+                      "name": "City",
+                      "type": "string",
+                      "value": "\u0022Toronto\u0022"
+                    },
+                    {
+                      "name": "Zip",
+                      "type": "string",
+                      "value": "\u0022M5V\u0022"
+                    }
+                  ]
+                },
+                {
+                  "name": "Total",
+                  "type": "",
+                  "value": null,
+                  "notEvaluated": "property getter (run with --props to evaluate)"
+                },
+                {
+                  "name": "Static members",
+                  "type": "",
+                  "value": "",
+                  "children": [
+                    {
+                      "name": "TotalCalls",
+                      "type": "int",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "rate",
+              "type": "decimal",
+              "value": "0.1"
+            },
+            {
+              "name": "p",
+              "type": "SampleApp.Point",
+              "value": "{SampleApp.Point}",
+              "children": [
+                {
+                  "name": "X",
+                  "type": "int",
+                  "value": "3"
+                },
+                {
+                  "name": "Y",
+                  "type": "int",
+                  "value": "4"
+                }
+              ]
+            },
+            {
+              "name": "before",
+              "type": "decimal",
+              "value": "12.99"
+            },
+            {
+              "name": "after",
+              "type": "decimal",
+              "value": "11.691"
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "function": "SampleApp.Program.Main()",
+          "file": "/root/work/SampleApp/Program.cs",
+          "line": 61,
+          "locals": [
+            {
+              "name": "args",
+              "type": "string[]",
+              "value": "{string[0]}"
+            },
+            {
+              "name": "orders",
+              "type": "System.Collections.Generic.List\u003CSampleApp.Order\u003E",
+              "value": "{System.Collections.Generic.List\u003CSampleApp.Order\u003E}",
+              "count": 3,
+              "children": [
+                {
+                  "name": "[0]",
+                  "type": "SampleApp.Order",
+                  "value": "{SampleApp.Order}",
+                  "children": [
+                    {
+                      "name": "Id",
+                      "type": "int",
+                      "value": "1"
+                    },
+                    {
+                      "name": "Customer",
+                      "type": "string",
+                      "value": "\u0022cust1\u0022"
+                    },
+                    {
+                      "name": "Items",
+                      "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                      "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                      "count": 2,
+                      "children": [
+                        {
+                          "name": "[0]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        },
+                        {
+                          "name": "[1]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "ShipTo",
+                      "type": "SampleApp.Address",
+                      "value": "{SampleApp.Address}",
+                      "children": [
+                        {
+                          "name": "City",
+                          "type": "string",
+                          "value": "\u0022Toronto\u0022"
+                        },
+                        {
+                          "name": "Zip",
+                          "type": "string",
+                          "value": "\u0022M5V\u0022"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Total",
+                      "type": "",
+                      "value": null,
+                      "notEvaluated": "property getter (run with --props to evaluate)"
+                    },
+                    {
+                      "name": "Static members",
+                      "type": "",
+                      "value": "",
+                      "children": [
+                        {
+                          "name": "TotalCalls",
+                          "type": "int",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "[1]",
+                  "type": "SampleApp.Order",
+                  "value": "{SampleApp.Order}",
+                  "children": [
+                    {
+                      "name": "Id",
+                      "type": "int",
+                      "value": "2"
+                    },
+                    {
+                      "name": "Customer",
+                      "type": "string",
+                      "value": "\u0022cust2\u0022"
+                    },
+                    {
+                      "name": "Items",
+                      "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                      "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                      "count": 2,
+                      "children": [
+                        {
+                          "name": "[0]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        },
+                        {
+                          "name": "[1]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "ShipTo",
+                      "type": "SampleApp.Address",
+                      "value": "null"
+                    },
+                    {
+                      "name": "Total",
+                      "type": "",
+                      "value": null,
+                      "notEvaluated": "property getter (run with --props to evaluate)"
+                    },
+                    {
+                      "name": "Static members",
+                      "type": "",
+                      "value": "",
+                      "children": [
+                        {
+                          "name": "TotalCalls",
+                          "type": "int",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "[2]",
+                  "type": "SampleApp.Order",
+                  "value": "{SampleApp.Order}",
+                  "children": [
+                    {
+                      "name": "Id",
+                      "type": "int",
+                      "value": "3"
+                    },
+                    {
+                      "name": "Customer",
+                      "type": "string",
+                      "value": "\u0022cust3\u0022"
+                    },
+                    {
+                      "name": "Items",
+                      "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                      "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                      "count": 2,
+                      "children": [
+                        {
+                          "name": "[0]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        },
+                        {
+                          "name": "[1]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "ShipTo",
+                      "type": "SampleApp.Address",
+                      "value": "{SampleApp.Address}",
+                      "children": [
+                        {
+                          "name": "City",
+                          "type": "string",
+                          "value": "\u0022Toronto\u0022"
+                        },
+                        {
+                          "name": "Zip",
+                          "type": "string",
+                          "value": "\u0022M5V\u0022"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Total",
+                      "type": "",
+                      "value": null,
+                      "notEvaluated": "property getter (run with --props to evaluate)"
+                    },
+                    {
+                      "name": "Static members",
+                      "type": "",
+                      "value": "",
+                      "children": [
+                        {
+                          "name": "TotalCalls",
+                          "type": "int",
+                          "value": "1"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "numbers",
+              "type": "int[]",
+              "value": "{int[3]}",
+              "children": [
+                {
+                  "name": "[0]",
+                  "type": "int",
+                  "value": "1"
+                },
+                {
+                  "name": "[1]",
+                  "type": "int",
+                  "value": "2"
+                },
+                {
+                  "name": "[2]",
+                  "type": "int",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "name": "tags",
+              "type": "System.Collections.Generic.Dictionary\u003Cstring, int\u003E",
+              "value": "{System.Collections.Generic.Dictionary\u003Cstring, int\u003E}",
+              "count": 2,
+              "children": [
+                {
+                  "name": "[\u0022vip\u0022]",
+                  "type": "int",
+                  "value": "1"
+                },
+                {
+                  "name": "[\u0022new\u0022]",
+                  "type": "int",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "name": "o",
+              "type": "SampleApp.Order",
+              "value": "{SampleApp.Order}",
+              "children": [
+                {
+                  "name": "Id",
+                  "type": "int",
+                  "value": "1"
+                },
+                {
+                  "name": "Customer",
+                  "type": "string",
+                  "value": "\u0022cust1\u0022"
+                },
+                {
+                  "name": "Items",
+                  "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                  "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                  "count": 2,
+                  "children": [
+                    {
+                      "name": "[0]",
+                      "type": "SampleApp.LineItem",
+                      "value": "{SampleApp.LineItem}",
+                      "children": [
+                        {
+                          "name": "Sku",
+                          "type": "string",
+                          "value": "\u0022A1\u0022"
+                        },
+                        {
+                          "name": "Price",
+                          "type": "decimal",
+                          "value": "9.99"
+                        },
+                        {
+                          "name": "Qty",
+                          "type": "int",
+                          "value": "1"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "[1]",
+                      "type": "SampleApp.LineItem",
+                      "value": "{SampleApp.LineItem}",
+                      "children": [
+                        {
+                          "name": "Sku",
+                          "type": "string",
+                          "value": "\u0022B1\u0022"
+                        },
+                        {
+                          "name": "Price",
+                          "type": "decimal",
+                          "value": "1.50"
+                        },
+                        {
+                          "name": "Qty",
+                          "type": "int",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "ShipTo",
+                  "type": "SampleApp.Address",
+                  "value": "{SampleApp.Address}",
+                  "children": [
+                    {
+                      "name": "City",
+                      "type": "string",
+                      "value": "\u0022Toronto\u0022"
+                    },
+                    {
+                      "name": "Zip",
+                      "type": "string",
+                      "value": "\u0022M5V\u0022"
+                    }
+                  ]
+                },
+                {
+                  "name": "Total",
+                  "type": "",
+                  "value": null,
+                  "notEvaluated": "property getter (run with --props to evaluate)"
+                },
+                {
+                  "name": "Static members",
+                  "type": "",
+                  "value": "",
+                  "children": [
+                    {
+                      "name": "TotalCalls",
+                      "type": "int",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "time": "2026-11-24T16:51:27.2229211-05:00",
+      "breakpoint": "Program.cs:43",
+      "location": "Program.cs:43",
+      "threadId": "1441",
+      "frames": [
+        {
+          "level": 0,
+          "function": "SampleApp.Program.ApplyDiscount()",
+          "file": "/root/work/SampleApp/Program.cs",
+          "line": 43,
+          "locals": [
+            {
+              "name": "order",
+              "type": "SampleApp.Order",
+              "value": "{SampleApp.Order}",
+              "children": [
+                {
+                  "name": "Id",
+                  "type": "int",
+                  "value": "2"
+                },
+                {
+                  "name": "Customer",
+                  "type": "string",
+                  "value": "\u0022cust2\u0022"
+                },
+                {
+                  "name": "Items",
+                  "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                  "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                  "count": 2,
+                  "children": [
+                    {
+                      "name": "[0]",
+                      "type": "SampleApp.LineItem",
+                      "value": "{SampleApp.LineItem}",
+                      "children": [
+                        {
+                          "name": "Sku",
+                          "type": "string",
+                          "value": "\u0022A2\u0022"
+                        },
+                        {
+                          "name": "Price",
+                          "type": "decimal",
+                          "value": "9.99"
+                        },
+                        {
+                          "name": "Qty",
+                          "type": "int",
+                          "value": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "[1]",
+                      "type": "SampleApp.LineItem",
+                      "value": "{SampleApp.LineItem}",
+                      "children": [
+                        {
+                          "name": "Sku",
+                          "type": "string",
+                          "value": "\u0022B2\u0022"
+                        },
+                        {
+                          "name": "Price",
+                          "type": "decimal",
+                          "value": "1.50"
+                        },
+                        {
+                          "name": "Qty",
+                          "type": "int",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "ShipTo",
+                  "type": "SampleApp.Address",
+                  "value": "null"
+                },
+                {
+                  "name": "Total",
+                  "type": "",
+                  "value": null,
+                  "notEvaluated": "property getter (run with --props to evaluate)"
+                },
+                {
+                  "name": "Static members",
+                  "type": "",
+                  "value": "",
+                  "children": [
+                    {
+                      "name": "TotalCalls",
+                      "type": "int",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "rate",
+              "type": "decimal",
+              "value": "0.1"
+            },
+            {
+              "name": "p",
+              "type": "SampleApp.Point",
+              "value": "{SampleApp.Point}",
+              "children": [
+                {
+                  "name": "X",
+                  "type": "int",
+                  "value": "3"
+                },
+                {
+                  "name": "Y",
+                  "type": "int",
+                  "value": "4"
+                }
+              ]
+            },
+            {
+              "name": "before",
+              "type": "decimal",
+              "value": "22.98"
+            },
+            {
+              "name": "after",
+              "type": "decimal",
+              "value": "20.682"
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "function": "SampleApp.Program.Main()",
+          "file": "/root/work/SampleApp/Program.cs",
+          "line": 61,
+          "locals": [
+            {
+              "name": "args",
+              "type": "string[]",
+              "value": "{string[0]}"
+            },
+            {
+              "name": "orders",
+              "type": "System.Collections.Generic.List\u003CSampleApp.Order\u003E",
+              "value": "{System.Collections.Generic.List\u003CSampleApp.Order\u003E}",
+              "count": 3,
+              "children": [
+                {
+                  "name": "[0]",
+                  "type": "SampleApp.Order",
+                  "value": "{SampleApp.Order}",
+                  "children": [
+                    {
+                      "name": "Id",
+                      "type": "int",
+                      "value": "1"
+                    },
+                    {
+                      "name": "Customer",
+                      "type": "string",
+                      "value": "\u0022cust1\u0022"
+                    },
+                    {
+                      "name": "Items",
+                      "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                      "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                      "count": 2,
+                      "children": [
+                        {
+                          "name": "[0]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        },
+                        {
+                          "name": "[1]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "ShipTo",
+                      "type": "SampleApp.Address",
+                      "value": "{SampleApp.Address}",
+                      "children": [
+                        {
+                          "name": "City",
+                          "type": "string",
+                          "value": "\u0022Toronto\u0022"
+                        },
+                        {
+                          "name": "Zip",
+                          "type": "string",
+                          "value": "\u0022M5V\u0022"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Total",
+                      "type": "",
+                      "value": null,
+                      "notEvaluated": "property getter (run with --props to evaluate)"
+                    },
+                    {
+                      "name": "Static members",
+                      "type": "",
+                      "value": "",
+                      "children": [
+                        {
+                          "name": "TotalCalls",
+                          "type": "int",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "[1]",
+                  "type": "SampleApp.Order",
+                  "value": "{SampleApp.Order}",
+                  "children": [
+                    {
+                      "name": "Id",
+                      "type": "int",
+                      "value": "2"
+                    },
+                    {
+                      "name": "Customer",
+                      "type": "string",
+                      "value": "\u0022cust2\u0022"
+                    },
+                    {
+                      "name": "Items",
+                      "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                      "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                      "count": 2,
+                      "children": [
+                        {
+                          "name": "[0]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        },
+                        {
+                          "name": "[1]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "ShipTo",
+                      "type": "SampleApp.Address",
+                      "value": "null"
+                    },
+                    {
+                      "name": "Total",
+                      "type": "",
+                      "value": null,
+                      "notEvaluated": "property getter (run with --props to evaluate)"
+                    },
+                    {
+                      "name": "Static members",
+                      "type": "",
+                      "value": "",
+                      "children": [
+                        {
+                          "name": "TotalCalls",
+                          "type": "int",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "[2]",
+                  "type": "SampleApp.Order",
+                  "value": "{SampleApp.Order}",
+                  "children": [
+                    {
+                      "name": "Id",
+                      "type": "int",
+                      "value": "3"
+                    },
+                    {
+                      "name": "Customer",
+                      "type": "string",
+                      "value": "\u0022cust3\u0022"
+                    },
+                    {
+                      "name": "Items",
+                      "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                      "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                      "count": 2,
+                      "children": [
+                        {
+                          "name": "[0]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        },
+                        {
+                          "name": "[1]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "ShipTo",
+                      "type": "SampleApp.Address",
+                      "value": "{SampleApp.Address}",
+                      "children": [
+                        {
+                          "name": "City",
+                          "type": "string",
+                          "value": "\u0022Toronto\u0022"
+                        },
+                        {
+                          "name": "Zip",
+                          "type": "string",
+                          "value": "\u0022M5V\u0022"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Total",
+                      "type": "",
+                      "value": null,
+                      "notEvaluated": "property getter (run with --props to evaluate)"
+                    },
+                    {
+                      "name": "Static members",
+                      "type": "",
+                      "value": "",
+                      "children": [
+                        {
+                          "name": "TotalCalls",
+                          "type": "int",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "numbers",
+              "type": "int[]",
+              "value": "{int[3]}",
+              "children": [
+                {
+                  "name": "[0]",
+                  "type": "int",
+                  "value": "1"
+                },
+                {
+                  "name": "[1]",
+                  "type": "int",
+                  "value": "2"
+                },
+                {
+                  "name": "[2]",
+                  "type": "int",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "name": "tags",
+              "type": "System.Collections.Generic.Dictionary\u003Cstring, int\u003E",
+              "value": "{System.Collections.Generic.Dictionary\u003Cstring, int\u003E}",
+              "count": 2,
+              "children": [
+                {
+                  "name": "[\u0022vip\u0022]",
+                  "type": "int",
+                  "value": "1"
+                },
+                {
+                  "name": "[\u0022new\u0022]",
+                  "type": "int",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "name": "o",
+              "type": "SampleApp.Order",
+              "value": "{SampleApp.Order}",
+              "children": [
+                {
+                  "name": "Id",
+                  "type": "int",
+                  "value": "2"
+                },
+                {
+                  "name": "Customer",
+                  "type": "string",
+                  "value": "\u0022cust2\u0022"
+                },
+                {
+                  "name": "Items",
+                  "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                  "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                  "count": 2,
+                  "children": [
+                    {
+                      "name": "[0]",
+                      "type": "SampleApp.LineItem",
+                      "value": "{SampleApp.LineItem}",
+                      "children": [
+                        {
+                          "name": "Sku",
+                          "type": "string",
+                          "value": "\u0022A2\u0022"
+                        },
+                        {
+                          "name": "Price",
+                          "type": "decimal",
+                          "value": "9.99"
+                        },
+                        {
+                          "name": "Qty",
+                          "type": "int",
+                          "value": "2"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "[1]",
+                      "type": "SampleApp.LineItem",
+                      "value": "{SampleApp.LineItem}",
+                      "children": [
+                        {
+                          "name": "Sku",
+                          "type": "string",
+                          "value": "\u0022B2\u0022"
+                        },
+                        {
+                          "name": "Price",
+                          "type": "decimal",
+                          "value": "1.50"
+                        },
+                        {
+                          "name": "Qty",
+                          "type": "int",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "ShipTo",
+                  "type": "SampleApp.Address",
+                  "value": "null"
+                },
+                {
+                  "name": "Total",
+                  "type": "",
+                  "value": null,
+                  "notEvaluated": "property getter (run with --props to evaluate)"
+                },
+                {
+                  "name": "Static members",
+                  "type": "",
+                  "value": "",
+                  "children": [
+                    {
+                      "name": "TotalCalls",
+                      "type": "int",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "time": "2026-11-24T16:51:27.2377784-05:00",
+      "breakpoint": "Program.cs:43",
+      "location": "Program.cs:43",
+      "threadId": "1441",
+      "frames": [
+        {
+          "level": 0,
+          "function": "SampleApp.Program.ApplyDiscount()",
+          "file": "/root/work/SampleApp/Program.cs",
+          "line": 43,
+          "locals": [
+            {
+              "name": "order",
+              "type": "SampleApp.Order",
+              "value": "{SampleApp.Order}",
+              "children": [
+                {
+                  "name": "Id",
+                  "type": "int",
+                  "value": "3"
+                },
+                {
+                  "name": "Customer",
+                  "type": "string",
+                  "value": "\u0022cust3\u0022"
+                },
+                {
+                  "name": "Items",
+                  "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                  "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                  "count": 2,
+                  "children": [
+                    {
+                      "name": "[0]",
+                      "type": "SampleApp.LineItem",
+                      "value": "{SampleApp.LineItem}",
+                      "children": [
+                        {
+                          "name": "Sku",
+                          "type": "string",
+                          "value": "\u0022A3\u0022"
+                        },
+                        {
+                          "name": "Price",
+                          "type": "decimal",
+                          "value": "9.99"
+                        },
+                        {
+                          "name": "Qty",
+                          "type": "int",
+                          "value": "3"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "[1]",
+                      "type": "SampleApp.LineItem",
+                      "value": "{SampleApp.LineItem}",
+                      "children": [
+                        {
+                          "name": "Sku",
+                          "type": "string",
+                          "value": "\u0022B3\u0022"
+                        },
+                        {
+                          "name": "Price",
+                          "type": "decimal",
+                          "value": "1.50"
+                        },
+                        {
+                          "name": "Qty",
+                          "type": "int",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "ShipTo",
+                  "type": "SampleApp.Address",
+                  "value": "{SampleApp.Address}",
+                  "children": [
+                    {
+                      "name": "City",
+                      "type": "string",
+                      "value": "\u0022Toronto\u0022"
+                    },
+                    {
+                      "name": "Zip",
+                      "type": "string",
+                      "value": "\u0022M5V\u0022"
+                    }
+                  ]
+                },
+                {
+                  "name": "Total",
+                  "type": "",
+                  "value": null,
+                  "notEvaluated": "property getter (run with --props to evaluate)"
+                },
+                {
+                  "name": "Static members",
+                  "type": "",
+                  "value": "",
+                  "children": [
+                    {
+                      "name": "TotalCalls",
+                      "type": "int",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "rate",
+              "type": "decimal",
+              "value": "0.1"
+            },
+            {
+              "name": "p",
+              "type": "SampleApp.Point",
+              "value": "{SampleApp.Point}",
+              "children": [
+                {
+                  "name": "X",
+                  "type": "int",
+                  "value": "3"
+                },
+                {
+                  "name": "Y",
+                  "type": "int",
+                  "value": "4"
+                }
+              ]
+            },
+            {
+              "name": "before",
+              "type": "decimal",
+              "value": "32.97"
+            },
+            {
+              "name": "after",
+              "type": "decimal",
+              "value": "29.673"
+            }
+          ]
+        },
+        {
+          "level": 1,
+          "function": "SampleApp.Program.Main()",
+          "file": "/root/work/SampleApp/Program.cs",
+          "line": 61,
+          "locals": [
+            {
+              "name": "args",
+              "type": "string[]",
+              "value": "{string[0]}"
+            },
+            {
+              "name": "orders",
+              "type": "System.Collections.Generic.List\u003CSampleApp.Order\u003E",
+              "value": "{System.Collections.Generic.List\u003CSampleApp.Order\u003E}",
+              "count": 3,
+              "children": [
+                {
+                  "name": "[0]",
+                  "type": "SampleApp.Order",
+                  "value": "{SampleApp.Order}",
+                  "children": [
+                    {
+                      "name": "Id",
+                      "type": "int",
+                      "value": "1"
+                    },
+                    {
+                      "name": "Customer",
+                      "type": "string",
+                      "value": "\u0022cust1\u0022"
+                    },
+                    {
+                      "name": "Items",
+                      "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                      "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                      "count": 2,
+                      "children": [
+                        {
+                          "name": "[0]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        },
+                        {
+                          "name": "[1]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "ShipTo",
+                      "type": "SampleApp.Address",
+                      "value": "{SampleApp.Address}",
+                      "children": [
+                        {
+                          "name": "City",
+                          "type": "string",
+                          "value": "\u0022Toronto\u0022"
+                        },
+                        {
+                          "name": "Zip",
+                          "type": "string",
+                          "value": "\u0022M5V\u0022"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Total",
+                      "type": "",
+                      "value": null,
+                      "notEvaluated": "property getter (run with --props to evaluate)"
+                    },
+                    {
+                      "name": "Static members",
+                      "type": "",
+                      "value": "",
+                      "children": [
+                        {
+                          "name": "TotalCalls",
+                          "type": "int",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "[1]",
+                  "type": "SampleApp.Order",
+                  "value": "{SampleApp.Order}",
+                  "children": [
+                    {
+                      "name": "Id",
+                      "type": "int",
+                      "value": "2"
+                    },
+                    {
+                      "name": "Customer",
+                      "type": "string",
+                      "value": "\u0022cust2\u0022"
+                    },
+                    {
+                      "name": "Items",
+                      "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                      "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                      "count": 2,
+                      "children": [
+                        {
+                          "name": "[0]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        },
+                        {
+                          "name": "[1]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "ShipTo",
+                      "type": "SampleApp.Address",
+                      "value": "null"
+                    },
+                    {
+                      "name": "Total",
+                      "type": "",
+                      "value": null,
+                      "notEvaluated": "property getter (run with --props to evaluate)"
+                    },
+                    {
+                      "name": "Static members",
+                      "type": "",
+                      "value": "",
+                      "children": [
+                        {
+                          "name": "TotalCalls",
+                          "type": "int",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "[2]",
+                  "type": "SampleApp.Order",
+                  "value": "{SampleApp.Order}",
+                  "children": [
+                    {
+                      "name": "Id",
+                      "type": "int",
+                      "value": "3"
+                    },
+                    {
+                      "name": "Customer",
+                      "type": "string",
+                      "value": "\u0022cust3\u0022"
+                    },
+                    {
+                      "name": "Items",
+                      "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                      "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                      "count": 2,
+                      "children": [
+                        {
+                          "name": "[0]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        },
+                        {
+                          "name": "[1]",
+                          "type": "SampleApp.LineItem",
+                          "value": "{SampleApp.LineItem}",
+                          "truncated": "depth"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "ShipTo",
+                      "type": "SampleApp.Address",
+                      "value": "{SampleApp.Address}",
+                      "children": [
+                        {
+                          "name": "City",
+                          "type": "string",
+                          "value": "\u0022Toronto\u0022"
+                        },
+                        {
+                          "name": "Zip",
+                          "type": "string",
+                          "value": "\u0022M5V\u0022"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Total",
+                      "type": "",
+                      "value": null,
+                      "notEvaluated": "property getter (run with --props to evaluate)"
+                    },
+                    {
+                      "name": "Static members",
+                      "type": "",
+                      "value": "",
+                      "children": [
+                        {
+                          "name": "TotalCalls",
+                          "type": "int",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "numbers",
+              "type": "int[]",
+              "value": "{int[3]}",
+              "children": [
+                {
+                  "name": "[0]",
+                  "type": "int",
+                  "value": "1"
+                },
+                {
+                  "name": "[1]",
+                  "type": "int",
+                  "value": "2"
+                },
+                {
+                  "name": "[2]",
+                  "type": "int",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "name": "tags",
+              "type": "System.Collections.Generic.Dictionary\u003Cstring, int\u003E",
+              "value": "{System.Collections.Generic.Dictionary\u003Cstring, int\u003E}",
+              "count": 2,
+              "children": [
+                {
+                  "name": "[\u0022vip\u0022]",
+                  "type": "int",
+                  "value": "1"
+                },
+                {
+                  "name": "[\u0022new\u0022]",
+                  "type": "int",
+                  "value": "2"
+                }
+              ]
+            },
+            {
+              "name": "o",
+              "type": "SampleApp.Order",
+              "value": "{SampleApp.Order}",
+              "children": [
+                {
+                  "name": "Id",
+                  "type": "int",
+                  "value": "3"
+                },
+                {
+                  "name": "Customer",
+                  "type": "string",
+                  "value": "\u0022cust3\u0022"
+                },
+                {
+                  "name": "Items",
+                  "type": "System.Collections.Generic.List\u003CSampleApp.LineItem\u003E",
+                  "value": "{System.Collections.Generic.List\u003CSampleApp.LineItem\u003E}",
+                  "count": 2,
+                  "children": [
+                    {
+                      "name": "[0]",
+                      "type": "SampleApp.LineItem",
+                      "value": "{SampleApp.LineItem}",
+                      "children": [
+                        {
+                          "name": "Sku",
+                          "type": "string",
+                          "value": "\u0022A3\u0022"
+                        },
+                        {
+                          "name": "Price",
+                          "type": "decimal",
+                          "value": "9.99"
+                        },
+                        {
+                          "name": "Qty",
+                          "type": "int",
+                          "value": "3"
+                        }
+                      ]
+                    },
+                    {
+                      "name": "[1]",
+                      "type": "SampleApp.LineItem",
+                      "value": "{SampleApp.LineItem}",
+                      "children": [
+                        {
+                          "name": "Sku",
+                          "type": "string",
+                          "value": "\u0022B3\u0022"
+                        },
+                        {
+                          "name": "Price",
+                          "type": "decimal",
+                          "value": "1.50"
+                        },
+                        {
+                          "name": "Qty",
+                          "type": "int",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "ShipTo",
+                  "type": "SampleApp.Address",
+                  "value": "{SampleApp.Address}",
+                  "children": [
+                    {
+                      "name": "City",
+                      "type": "string",
+                      "value": "\u0022Toronto\u0022"
+                    },
+                    {
+                      "name": "Zip",
+                      "type": "string",
+                      "value": "\u0022M5V\u0022"
+                    }
+                  ]
+                },
+                {
+                  "name": "Total",
+                  "type": "",
+                  "value": null,
+                  "notEvaluated": "property getter (run with --props to evaluate)"
+                },
+                {
+                  "name": "Static members",
+                  "type": "",
+                  "value": "",
+                  "children": [
+                    {
+                      "name": "TotalCalls",
+                      "type": "int",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

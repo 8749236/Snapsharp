@@ -1,0 +1,265 @@
+program : /root/work/SampleApp/bin/Debug/net8.0/SampleApp.dll 
+captured: 2026-11-24T16:51:27.2648937-05:00
+
+=== hit 1  Program.cs:43  thread 1441  2026-11-24T16:51:27.1814155-05:00
+#0  SampleApp.Program.ApplyDiscount()  Program.cs:43
+   order : SampleApp.Order = {SampleApp.Order}
+      Id : int = 1
+      Customer : string = "cust1"
+      Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+         [0] : SampleApp.LineItem = {SampleApp.LineItem}
+            Sku : string = "A1"
+            Price : decimal = 9.99
+            Qty : int = 1
+         [1] : SampleApp.LineItem = {SampleApp.LineItem}
+            Sku : string = "B1"
+            Price : decimal = 1.50
+            Qty : int = 2
+      ShipTo : SampleApp.Address = {SampleApp.Address}
+         City : string = "Toronto"
+         Zip : string = "M5V"
+      Static members
+         TotalCalls : int = 1
+      (properties not evaluated: Total)
+   rate : decimal = 0.1
+   p : SampleApp.Point = {SampleApp.Point}
+      X : int = 3
+      Y : int = 4
+   before : decimal = 12.99
+   after : decimal = 11.691
+#1  SampleApp.Program.Main()  Program.cs:61
+   args : string[] = {string[0]}
+   orders : System.Collections.Generic.List<SampleApp.Order> = {System.Collections.Generic.List<SampleApp.Order>}  (Count = 3)
+      [0] : SampleApp.Order = {SampleApp.Order}
+         Id : int = 1
+         Customer : string = "cust1"
+         Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+            [0] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+            [1] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+         ShipTo : SampleApp.Address = {SampleApp.Address}
+            City : string = "Toronto"
+            Zip : string = "M5V"
+         Static members
+            TotalCalls : int = 1
+         (properties not evaluated: Total)
+      [1] : SampleApp.Order = {SampleApp.Order}
+         Id : int = 2
+         Customer : string = "cust2"
+         Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+            [0] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+            [1] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+         ShipTo : SampleApp.Address = null
+         Static members
+            TotalCalls : int = 1
+         (properties not evaluated: Total)
+      [2] : SampleApp.Order = {SampleApp.Order}
+         Id : int = 3
+         Customer : string = "cust3"
+         Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+            [0] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+            [1] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+         ShipTo : SampleApp.Address = {SampleApp.Address}
+            City : string = "Toronto"
+            Zip : string = "M5V"
+         Static members
+            TotalCalls : int = 1
+         (properties not evaluated: Total)
+   numbers : int[] = {int[3]}
+      [0] : int = 1
+      [1] : int = 2
+      [2] : int = 3
+   tags : System.Collections.Generic.Dictionary<string, int> = {System.Collections.Generic.Dictionary<string, int>}  (Count = 2)
+      ["vip"] : int = 1
+      ["new"] : int = 2
+   o : SampleApp.Order = {SampleApp.Order}
+      Id : int = 1
+      Customer : string = "cust1"
+      Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+         [0] : SampleApp.LineItem = {SampleApp.LineItem}
+            Sku : string = "A1"
+            Price : decimal = 9.99
+            Qty : int = 1
+         [1] : SampleApp.LineItem = {SampleApp.LineItem}
+            Sku : string = "B1"
+            Price : decimal = 1.50
+            Qty : int = 2
+      ShipTo : SampleApp.Address = {SampleApp.Address}
+         City : string = "Toronto"
+         Zip : string = "M5V"
+      Static members
+         TotalCalls : int = 1
+      (properties not evaluated: Total)
+
+=== hit 2  Program.cs:43  thread 1441  2026-11-24T16:51:27.2229211-05:00
+#0  SampleApp.Program.ApplyDiscount()  Program.cs:43
+   order : SampleApp.Order = {SampleApp.Order}
+      Id : int = 2
+      Customer : string = "cust2"
+      Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+         [0] : SampleApp.LineItem = {SampleApp.LineItem}
+            Sku : string = "A2"
+            Price : decimal = 9.99
+            Qty : int = 2
+         [1] : SampleApp.LineItem = {SampleApp.LineItem}
+            Sku : string = "B2"
+            Price : decimal = 1.50
+            Qty : int = 2
+      ShipTo : SampleApp.Address = null
+      Static members
+         TotalCalls : int = 2
+      (properties not evaluated: Total)
+   rate : decimal = 0.1
+   p : SampleApp.Point = {SampleApp.Point}
+      X : int = 3
+      Y : int = 4
+   before : decimal = 22.98
+   after : decimal = 20.682
+#1  SampleApp.Program.Main()  Program.cs:61
+   args : string[] = {string[0]}
+   orders : System.Collections.Generic.List<SampleApp.Order> = {System.Collections.Generic.List<SampleApp.Order>}  (Count = 3)
+      [0] : SampleApp.Order = {SampleApp.Order}
+         Id : int = 1
+         Customer : string = "cust1"
+         Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+            [0] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+            [1] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+         ShipTo : SampleApp.Address = {SampleApp.Address}
+            City : string = "Toronto"
+            Zip : string = "M5V"
+         Static members
+            TotalCalls : int = 2
+         (properties not evaluated: Total)
+      [1] : SampleApp.Order = {SampleApp.Order}
+         Id : int = 2
+         Customer : string = "cust2"
+         Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+            [0] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+            [1] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+         ShipTo : SampleApp.Address = null
+         Static members
+            TotalCalls : int = 2
+         (properties not evaluated: Total)
+      [2] : SampleApp.Order = {SampleApp.Order}
+         Id : int = 3
+         Customer : string = "cust3"
+         Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+            [0] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+            [1] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+         ShipTo : SampleApp.Address = {SampleApp.Address}
+            City : string = "Toronto"
+            Zip : string = "M5V"
+         Static members
+            TotalCalls : int = 2
+         (properties not evaluated: Total)
+   numbers : int[] = {int[3]}
+      [0] : int = 1
+      [1] : int = 2
+      [2] : int = 3
+   tags : System.Collections.Generic.Dictionary<string, int> = {System.Collections.Generic.Dictionary<string, int>}  (Count = 2)
+      ["vip"] : int = 1
+      ["new"] : int = 2
+   o : SampleApp.Order = {SampleApp.Order}
+      Id : int = 2
+      Customer : string = "cust2"
+      Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+         [0] : SampleApp.LineItem = {SampleApp.LineItem}
+            Sku : string = "A2"
+            Price : decimal = 9.99
+            Qty : int = 2
+         [1] : SampleApp.LineItem = {SampleApp.LineItem}
+            Sku : string = "B2"
+            Price : decimal = 1.50
+            Qty : int = 2
+      ShipTo : SampleApp.Address = null
+      Static members
+         TotalCalls : int = 2
+      (properties not evaluated: Total)
+
+=== hit 3  Program.cs:43  thread 1441  2026-11-24T16:51:27.2377784-05:00
+#0  SampleApp.Program.ApplyDiscount()  Program.cs:43
+   order : SampleApp.Order = {SampleApp.Order}
+      Id : int = 3
+      Customer : string = "cust3"
+      Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+         [0] : SampleApp.LineItem = {SampleApp.LineItem}
+            Sku : string = "A3"
+            Price : decimal = 9.99
+            Qty : int = 3
+         [1] : SampleApp.LineItem = {SampleApp.LineItem}
+            Sku : string = "B3"
+            Price : decimal = 1.50
+            Qty : int = 2
+      ShipTo : SampleApp.Address = {SampleApp.Address}
+         City : string = "Toronto"
+         Zip : string = "M5V"
+      Static members
+         TotalCalls : int = 3
+      (properties not evaluated: Total)
+   rate : decimal = 0.1
+   p : SampleApp.Point = {SampleApp.Point}
+      X : int = 3
+      Y : int = 4
+   before : decimal = 32.97
+   after : decimal = 29.673
+#1  SampleApp.Program.Main()  Program.cs:61
+   args : string[] = {string[0]}
+   orders : System.Collections.Generic.List<SampleApp.Order> = {System.Collections.Generic.List<SampleApp.Order>}  (Count = 3)
+      [0] : SampleApp.Order = {SampleApp.Order}
+         Id : int = 1
+         Customer : string = "cust1"
+         Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+            [0] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+            [1] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+         ShipTo : SampleApp.Address = {SampleApp.Address}
+            City : string = "Toronto"
+            Zip : string = "M5V"
+         Static members
+            TotalCalls : int = 3
+         (properties not evaluated: Total)
+      [1] : SampleApp.Order = {SampleApp.Order}
+         Id : int = 2
+         Customer : string = "cust2"
+         Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+            [0] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+            [1] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+         ShipTo : SampleApp.Address = null
+         Static members
+            TotalCalls : int = 3
+         (properties not evaluated: Total)
+      [2] : SampleApp.Order = {SampleApp.Order}
+         Id : int = 3
+         Customer : string = "cust3"
+         Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+            [0] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+            [1] : SampleApp.LineItem = {SampleApp.LineItem}   … depth
+         ShipTo : SampleApp.Address = {SampleApp.Address}
+            City : string = "Toronto"
+            Zip : string = "M5V"
+         Static members
+            TotalCalls : int = 3
+         (properties not evaluated: Total)
+   numbers : int[] = {int[3]}
+      [0] : int = 1
+      [1] : int = 2
+      [2] : int = 3
+   tags : System.Collections.Generic.Dictionary<string, int> = {System.Collections.Generic.Dictionary<string, int>}  (Count = 2)
+      ["vip"] : int = 1
+      ["new"] : int = 2
+   o : SampleApp.Order = {SampleApp.Order}
+      Id : int = 3
+      Customer : string = "cust3"
+      Items : System.Collections.Generic.List<SampleApp.LineItem> = {System.Collections.Generic.List<SampleApp.LineItem>}  (Count = 2)
+         [0] : SampleApp.LineItem = {SampleApp.LineItem}
+            Sku : string = "A3"
+            Price : decimal = 9.99
+            Qty : int = 3
+         [1] : SampleApp.LineItem = {SampleApp.LineItem}
+            Sku : string = "B3"
+            Price : decimal = 1.50
+            Qty : int = 2
+      ShipTo : SampleApp.Address = {SampleApp.Address}
+         City : string = "Toronto"
+         Zip : string = "M5V"
+      Static members
+         TotalCalls : int = 3
+      (properties not evaluated: Total)
