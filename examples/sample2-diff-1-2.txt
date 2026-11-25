@@ -1,0 +1,7 @@
+--- #1 breakpoint Program.cs:38 at Program.cs:38
++++ #2 exception System.InvalidOperationException at Program.cs:37
+~ Shop.Program.Main(): attempt: 1 -> 2
++ Shop.Program.Process(): $exception (type): "System.InvalidOperationException"
++ Shop.Program.Process(): $exception.InnerException: null
++ Shop.Program.Process(): $exception.Message: "attempt 2 failed for Alice"
+~ Shop.Program.Process(): attempt: 1 -> 2

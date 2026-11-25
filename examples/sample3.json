@@ -1,0 +1,381 @@
+{
+  "tool": "snap",
+  "formatVersion": 2,
+  "createdAt": "2026-11-25T10:08:10.2444860-05:00",
+  "program": {
+    "path": "/path/to/Sample3/bin/Debug/net8.0/Sample3.dll",
+    "sha256": "9478bbcee9f8d004e8e6461dcfbcad47794ea06902960c03f591d9074aed976d",
+    "args": []
+  },
+  "git": null,
+  "settings": {
+    "breakpoints": [
+      "Program.cs:37"
+    ],
+    "onException": null,
+    "watches": [],
+    "frames": 1,
+    "budget": 2000,
+    "maxString": 1000,
+    "maxChildren": 50,
+    "depth": 6,
+    "noEval": false
+  },
+  "sources": {
+    "/path/to/Sample3/Program.cs": "2b560ce3a3fa52c4ec88c24351f31cc7c9de56dd3d2f23e6578e2dd051e6bbb6"
+  },
+  "hits": [
+    {
+      "index": 1,
+      "trigger": "breakpoint",
+      "time": "2026-11-25T10:08:10.1812274-05:00",
+      "breakpoint": "Program.cs:37",
+      "location": "Program.cs:37",
+      "threadId": "2724",
+      "frames": [
+        {
+          "level": 0,
+          "function": "Edge.Program.Main()",
+          "file": "/path/to/Sample3/Program.cs",
+          "line": 37,
+          "locals": {
+            "shape": {
+              "$type": "Edge.Circle",
+              "Radius": 2,
+              "Fill": "Blue",
+              "Id": "8a1f0000-0000-0000-0000-000000000001",
+              "CreatedAt": "2026-11-25T09:30:00.0000000",
+              "$notEvaluated": [
+                "Area"
+              ]
+            },
+            "vec": {
+              "$type": "Edge.Vec",
+              "Y": -2,
+              "X": 1.5
+            },
+            "maybe": 5,
+            "nothing": null,
+            "span": "01:30:00",
+            "tuple": {
+              "$type": "System.ValueTuple<string, int>",
+              "Item1": "bob",
+              "Item2": 3
+            },
+            "box": {
+              "$type": "Edge.Box<Edge.Circle>",
+              "Item": {
+                "$type": "Edge.Circle",
+                "Radius": 3,
+                "Fill": "Blue",
+                "Id": "8a1f0000-0000-0000-0000-000000000001",
+                "CreatedAt": "2026-11-25T09:30:00.0000000",
+                "$notEvaluated": [
+                  "Area"
+                ]
+              },
+              "History": [
+                {
+                  "$type": "Edge.Circle",
+                  "Radius": 2,
+                  "Fill": "Blue",
+                  "Id": "8a1f0000-0000-0000-0000-000000000001",
+                  "CreatedAt": "2026-11-25T09:30:00.0000000",
+                  "$notEvaluated": [
+                    "Area"
+                  ]
+                }
+              ]
+            },
+            "outer": {
+              "$type": "Edge.Outer",
+              "Child": {
+                "$type": "Edge.Outer.Inner",
+                "Tag": "inner"
+              }
+            },
+            "text": "line1\nline2\t\"quoted\" 中文 ✓",
+            "ch": "Z",
+            "nan": "NaN",
+            "big": 9007199254740993,
+            "empty": [],
+            "nullList": null,
+            "set": [
+              "a",
+              "b"
+            ],
+            "vecs": [
+              {
+                "$type": "Edge.Vec",
+                "Y": 0,
+                "X": 1
+              },
+              {
+                "$type": "Edge.Vec",
+                "Y": 0,
+                "X": 2
+              }
+            ],
+            "orders": [
+              {
+                "$type": "Edge.Order",
+                "Id": 0,
+                "Price": 0.0,
+                "Note": "note 0"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 1,
+                "Price": 1.5,
+                "Note": "note 1"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 2,
+                "Price": 3.0,
+                "Note": "note 2"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 3,
+                "Price": 4.5,
+                "Note": "note 3"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 4,
+                "Price": 6.0,
+                "Note": "note 4"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 5,
+                "Price": 7.5,
+                "Note": "note 5"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 6,
+                "Price": 9.0,
+                "Note": "note 6"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 7,
+                "Price": 10.5,
+                "Note": "note 7"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 8,
+                "Price": 12.0,
+                "Note": "note 8"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 9,
+                "Price": 13.5,
+                "Note": "note 9"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 10,
+                "Price": 15.0,
+                "Note": "note 10"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 11,
+                "Price": 16.5,
+                "Note": "note 11"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 12,
+                "Price": 18.0,
+                "Note": "note 12"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 13,
+                "Price": 19.5,
+                "Note": "note 13"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 14,
+                "Price": 21.0,
+                "Note": "note 14"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 15,
+                "Price": 22.5,
+                "Note": "note 15"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 16,
+                "Price": 24.0,
+                "Note": "note 16"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 17,
+                "Price": 25.5,
+                "Note": "note 17"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 18,
+                "Price": 27.0,
+                "Note": "note 18"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 19,
+                "Price": 28.5,
+                "Note": "note 19"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 20,
+                "Price": 30.0,
+                "Note": "note 20"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 21,
+                "Price": 31.5,
+                "Note": "note 21"
+              },
+              {
+                "$type": "Edge.Order",
+                "Id": 22,
+                "Price": 33.0,
+                "Note": "note 22"
+              },
+              "…(250 more items)",
+              "…(27 more items not expanded, budget)"
+            ],
+            "byId": {
+              "0": {
+                "$type": "Edge.Order",
+                "Id": 0,
+                "Price": 0.0,
+                "Note": "note 0"
+              },
+              "1": {
+                "$type": "Edge.Order",
+                "Id": 1,
+                "Price": 1.5,
+                "Note": "note 1"
+              },
+              "2": {
+                "$type": "Edge.Order",
+                "Id": 2,
+                "Price": 3.0,
+                "Note": "note 2"
+              },
+              "3": {
+                "$type": "Edge.Order",
+                "Id": 3,
+                "Price": 4.5,
+                "Note": "note 3"
+              },
+              "4": {
+                "$type": "Edge.Order",
+                "Id": 4,
+                "Price": 6.0,
+                "Note": "note 4"
+              },
+              "5": {
+                "$type": "Edge.Order",
+                "Id": 5,
+                "Price": 7.5,
+                "Note": "note 5"
+              },
+              "6": {
+                "$type": "Edge.Order",
+                "Id": 6,
+                "Price": 9.0,
+                "Note": "note 6"
+              },
+              "7": {
+                "$type": "Edge.Order",
+                "Id": 7,
+                "Price": 10.5,
+                "Note": "note 7"
+              },
+              "8": {
+                "$type": "Edge.Order",
+                "Id": 8,
+                "Price": 12.0,
+                "Note": "note 8"
+              },
+              "9": {
+                "$type": "Edge.Order",
+                "Id": 9,
+                "Price": 13.5,
+                "Note": "note 9"
+              },
+              "10": {
+                "$type": "Edge.Order",
+                "Id": 10,
+                "Price": 15.0,
+                "Note": "note 10"
+              },
+              "11": {
+                "$type": "Edge.Order",
+                "Id": 11,
+                "Price": 16.5,
+                "Note": "note 11"
+              },
+              "12": {
+                "$type": "Edge.Order",
+                "Id": 12,
+                "Price": 18.0,
+                "Note": "note 12"
+              },
+              "13": {
+                "$type": "Edge.Order",
+                "Id": 13,
+                "Price": 19.5,
+                "Note": "note 13"
+              },
+              "14": {
+                "$type": "Edge.Order",
+                "Id": 14,
+                "Price": 21.0,
+                "Note": "note 14"
+              },
+              "15": {
+                "$type": "Edge.Order",
+                "Id": 15,
+                "$more": "2 more members (budget)"
+              },
+              "$more": "250 more entries; 34 more entries not expanded (budget)"
+            },
+            "nested": {
+              "x": [
+                1,
+                2
+              ]
+            },
+            "boxed": 42
+          }
+        }
+      ],
+      "threads": [
+        {
+          "id": "2724",
+          "name": "Main Thread",
+          "current": true,
+          "frames": [
+            "Edge.Program.Main()  Program.cs:37"
+          ]
+        }
+      ]
+    }
+  ]
+}

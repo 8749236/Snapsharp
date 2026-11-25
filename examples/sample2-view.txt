@@ -1,0 +1,321 @@
+program : /path/to/Sample2/bin/Debug/net8.0/Sample2.dll 
+captured: 2026-11-25T10:08:08.7502042-05:00
+
+=== #1  breakpoint Program.cs:38  (thread 2662, 2026-11-25T10:08:08.0768517-05:00)
+#0  Shop.Program.Process()  Program.cs:38
+     c = {
+           "$type": "Shop.Customer",
+           "LoyaltyPoints": 120,
+           "Name": "Alice",
+           "Age": 30,
+           "Bio": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…TRUNCATED",
+           "Home": {
+             "$type": "Shop.Address",
+             "City": "Toronto",
+             "Zip": "M5V"
+           },
+           "Tags": [
+             "vip",
+             "early"
+           ],
+           "Scores": {
+             "q1": 10,
+             "q2": 20
+           },
+           "Pending": {
+             "$type": "System.Threading.Tasks.Task<int>",
+             "Status": "WaitingForActivation"
+           },
+           "Expensive": {
+             "$type": "System.Lazy<string>",
+             "IsValueCreated": false
+           },
+           "$notEvaluated": [
+             "Upper",
+             "Secret"
+           ]
+         }
+     attempt = 1
+     greeting = "hi Alice"
+     list = {
+              "$type": "Shop.Node",
+              "Value": 1,
+              "Next": {
+                "$type": "Shop.Node",
+                "Value": 2,
+                "Next": {
+                  "$type": "Shop.Node",
+                  "Value": 3,
+                  "Next": {
+                    "$type": "Shop.Node",
+                    "Value": 1,
+                    "Next": {
+                      "$type": "Shop.Node",
+                      "Value": 2,
+                      "Next": {
+                        "$type": "Shop.Node",
+                        "Value": 3,
+                        "Next": {
+                          "$type": "Shop.Node",
+                          "$truncated": "depth"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+#1  Shop.Program.Main()  Program.cs:48
+     bg = {"$type":"System.Threading.Thread","ManagedThreadId":4,"Name":"worker-1"}
+     c = {
+           "$type": "Shop.Customer",
+           "LoyaltyPoints": 120,
+           "Name": "Alice",
+           "Age": 30,
+           "Bio": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…TRUNCATED",
+           "Home": {
+             "$type": "Shop.Address",
+             "City": "Toronto",
+             "Zip": "M5V"
+           },
+           "Tags": [
+             "vip",
+             "early"
+           ],
+           "Scores": {
+             "q1": 10,
+             "q2": 20
+           },
+           "Pending": {
+             "$type": "System.Threading.Tasks.Task<int>",
+             "Status": "WaitingForActivation"
+           },
+           "Expensive": {
+             "$type": "System.Lazy<string>",
+             "IsValueCreated": false
+           },
+           "$notEvaluated": [
+             "Upper",
+             "Secret"
+           ]
+         }
+     attempt = 1
+watches:
+     c.Pending.Status = "WaitingForActivation"
+     c.Upper = "ALICE"
+threads:
+     * 2662 Main Thread: Shop.Program.Process()  Program.cs:38
+       2685 worker-1: System.Threading.Thread.Sleep()
+
+=== #2  exception System.InvalidOperationException: attempt 2 failed for Alice  (thread 2662, 2026-11-25T10:08:08.5191557-05:00)
+#0  Shop.Program.Process()  Program.cs:37
+     $exception = {"$type":"System.InvalidOperationException","Message":"attempt 2 failed for Alice","InnerException":null}
+     c = {
+           "$type": "Shop.Customer",
+           "LoyaltyPoints": 120,
+           "Name": "Alice",
+           "Age": 30,
+           "Bio": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…TRUNCATED",
+           "Home": {
+             "$type": "Shop.Address",
+             "City": "Toronto",
+             "Zip": "M5V"
+           },
+           "Tags": [
+             "vip",
+             "early"
+           ],
+           "Scores": {
+             "q1": 10,
+             "q2": 20
+           },
+           "Pending": {
+             "$type": "System.Threading.Tasks.Task<int>",
+             "Status": "WaitingForActivation"
+           },
+           "Expensive": {
+             "$type": "System.Lazy<string>",
+             "IsValueCreated": false
+           },
+           "$notEvaluated": [
+             "Upper",
+             "Secret"
+           ]
+         }
+     attempt = 2
+     greeting = "hi Alice"
+     list = {
+              "$type": "Shop.Node",
+              "Value": 1,
+              "Next": {
+                "$type": "Shop.Node",
+                "Value": 2,
+                "Next": {
+                  "$type": "Shop.Node",
+                  "Value": 3,
+                  "Next": {
+                    "$type": "Shop.Node",
+                    "Value": 1,
+                    "Next": {
+                      "$type": "Shop.Node",
+                      "Value": 2,
+                      "Next": {
+                        "$type": "Shop.Node",
+                        "Value": 3,
+                        "Next": {
+                          "$type": "Shop.Node",
+                          "$truncated": "depth"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+#1  Shop.Program.Main()  Program.cs:48
+     bg = {"$type":"System.Threading.Thread","ManagedThreadId":4,"Name":"worker-1"}
+     c = {
+           "$type": "Shop.Customer",
+           "LoyaltyPoints": 120,
+           "Name": "Alice",
+           "Age": 30,
+           "Bio": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…TRUNCATED",
+           "Home": {
+             "$type": "Shop.Address",
+             "City": "Toronto",
+             "Zip": "M5V"
+           },
+           "Tags": [
+             "vip",
+             "early"
+           ],
+           "Scores": {
+             "q1": 10,
+             "q2": 20
+           },
+           "Pending": {
+             "$type": "System.Threading.Tasks.Task<int>",
+             "Status": "WaitingForActivation"
+           },
+           "Expensive": {
+             "$type": "System.Lazy<string>",
+             "IsValueCreated": false
+           },
+           "$notEvaluated": [
+             "Upper",
+             "Secret"
+           ]
+         }
+     attempt = 2
+watches:
+     c.Pending.Status = "WaitingForActivation"
+     c.Upper = "ALICE"
+threads:
+     * 2662 Main Thread: Shop.Program.Process()  Program.cs:37
+       2685 worker-1: System.Threading.Thread.Sleep()
+
+=== #3  breakpoint Program.cs:38  (thread 2662, 2026-11-25T10:08:08.7187689-05:00)
+#0  Shop.Program.Process()  Program.cs:38
+     c = {
+           "$type": "Shop.Customer",
+           "LoyaltyPoints": 120,
+           "Name": "Alice",
+           "Age": 30,
+           "Bio": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…TRUNCATED",
+           "Home": {
+             "$type": "Shop.Address",
+             "City": "Toronto",
+             "Zip": "M5V"
+           },
+           "Tags": [
+             "vip",
+             "early"
+           ],
+           "Scores": {
+             "q1": 10,
+             "q2": 20
+           },
+           "Pending": {
+             "$type": "System.Threading.Tasks.Task<int>",
+             "Status": "WaitingForActivation"
+           },
+           "Expensive": {
+             "$type": "System.Lazy<string>",
+             "IsValueCreated": false
+           },
+           "$notEvaluated": [
+             "Upper",
+             "Secret"
+           ]
+         }
+     attempt = 3
+     greeting = "hi Alice"
+     list = {
+              "$type": "Shop.Node",
+              "Value": 1,
+              "Next": {
+                "$type": "Shop.Node",
+                "Value": 2,
+                "Next": {
+                  "$type": "Shop.Node",
+                  "Value": 3,
+                  "Next": {
+                    "$type": "Shop.Node",
+                    "Value": 1,
+                    "Next": {
+                      "$type": "Shop.Node",
+                      "Value": 2,
+                      "Next": {
+                        "$type": "Shop.Node",
+                        "Value": 3,
+                        "Next": {
+                          "$type": "Shop.Node",
+                          "$truncated": "depth"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+#1  Shop.Program.Main()  Program.cs:48
+     bg = {"$type":"System.Threading.Thread","ManagedThreadId":4,"Name":"worker-1"}
+     c = {
+           "$type": "Shop.Customer",
+           "LoyaltyPoints": 120,
+           "Name": "Alice",
+           "Age": 30,
+           "Bio": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…TRUNCATED",
+           "Home": {
+             "$type": "Shop.Address",
+             "City": "Toronto",
+             "Zip": "M5V"
+           },
+           "Tags": [
+             "vip",
+             "early"
+           ],
+           "Scores": {
+             "q1": 10,
+             "q2": 20
+           },
+           "Pending": {
+             "$type": "System.Threading.Tasks.Task<int>",
+             "Status": "WaitingForActivation"
+           },
+           "Expensive": {
+             "$type": "System.Lazy<string>",
+             "IsValueCreated": false
+           },
+           "$notEvaluated": [
+             "Upper",
+             "Secret"
+           ]
+         }
+     attempt = 3
+watches:
+     c.Pending.Status = "WaitingForActivation"
+     c.Upper = "ALICE"
+threads:
+     * 2662 Main Thread: Shop.Program.Process()  Program.cs:38
+       2685 worker-1: System.Threading.Thread.Sleep()
