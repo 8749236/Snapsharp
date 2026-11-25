@@ -1,7 +1,7 @@
 program : /path/to/Sample2/bin/Debug/net8.0/Sample2.dll 
-captured: 2026-11-25T10:08:08.7502042-05:00
+captured: 2026-11-25T10:47:12.4838561-05:00
 
-=== #1  breakpoint Program.cs:38  (thread 2662, 2026-11-25T10:08:08.0768517-05:00)
+=== #1  breakpoint Program.cs:38  (thread 2753, 2026-11-25T10:47:12.3759636-05:00)
 #0  Shop.Program.Process()  Program.cs:38
      c = {
            "$type": "Shop.Customer",
@@ -66,7 +66,7 @@ captured: 2026-11-25T10:08:08.7502042-05:00
               }
             }
 #1  Shop.Program.Main()  Program.cs:48
-     bg = {"$type":"System.Threading.Thread","ManagedThreadId":4,"Name":"worker-1"}
+     bg = {"$type":"System.Threading.Thread","Name":"worker-1","ManagedThreadId":4}
      c = {
            "$type": "Shop.Customer",
            "LoyaltyPoints": 120,
@@ -101,13 +101,16 @@ captured: 2026-11-25T10:08:08.7502042-05:00
          }
      attempt = 1
 watches:
-     c.Pending.Status = "WaitingForActivation"
-     c.Upper = "ALICE"
+     c.Home.City = "Toronto"
+     c.Scores["q2"] = 20
+     c.Upper = "<error: 'Upper' is a computed property; the cordebug engine never runs getters>"
 threads:
-     * 2662 Main Thread: Shop.Program.Process()  Program.cs:38
-       2685 worker-1: System.Threading.Thread.Sleep()
+     * 2753 : Shop.Program.Process()  Program.cs:38
+       2765 : (no managed frames)
+       2767 worker-1: System.Threading.Thread.Sleep()
+       2766 : (no managed frames)
 
-=== #2  exception System.InvalidOperationException: attempt 2 failed for Alice  (thread 2662, 2026-11-25T10:08:08.5191557-05:00)
+=== #2  exception System.InvalidOperationException: attempt 2 failed for Alice  (thread 2753, 2026-11-25T10:47:12.4386600-05:00)
 #0  Shop.Program.Process()  Program.cs:37
      $exception = {"$type":"System.InvalidOperationException","Message":"attempt 2 failed for Alice","InnerException":null}
      c = {
@@ -173,7 +176,7 @@ threads:
               }
             }
 #1  Shop.Program.Main()  Program.cs:48
-     bg = {"$type":"System.Threading.Thread","ManagedThreadId":4,"Name":"worker-1"}
+     bg = {"$type":"System.Threading.Thread","Name":"worker-1","ManagedThreadId":4}
      c = {
            "$type": "Shop.Customer",
            "LoyaltyPoints": 120,
@@ -208,13 +211,16 @@ threads:
          }
      attempt = 2
 watches:
-     c.Pending.Status = "WaitingForActivation"
-     c.Upper = "ALICE"
+     c.Home.City = "Toronto"
+     c.Scores["q2"] = 20
+     c.Upper = "<error: 'Upper' is a computed property; the cordebug engine never runs getters>"
 threads:
-     * 2662 Main Thread: Shop.Program.Process()  Program.cs:37
-       2685 worker-1: System.Threading.Thread.Sleep()
+     * 2753 : Shop.Program.Process()  Program.cs:37
+       2765 : (no managed frames)
+       2767 worker-1: System.Threading.Thread.Sleep()
+       2766 : (no managed frames)
 
-=== #3  breakpoint Program.cs:38  (thread 2662, 2026-11-25T10:08:08.7187689-05:00)
+=== #3  breakpoint Program.cs:38  (thread 2753, 2026-11-25T10:47:12.4492071-05:00)
 #0  Shop.Program.Process()  Program.cs:38
      c = {
            "$type": "Shop.Customer",
@@ -279,7 +285,7 @@ threads:
               }
             }
 #1  Shop.Program.Main()  Program.cs:48
-     bg = {"$type":"System.Threading.Thread","ManagedThreadId":4,"Name":"worker-1"}
+     bg = {"$type":"System.Threading.Thread","Name":"worker-1","ManagedThreadId":4}
      c = {
            "$type": "Shop.Customer",
            "LoyaltyPoints": 120,
@@ -314,8 +320,11 @@ threads:
          }
      attempt = 3
 watches:
-     c.Pending.Status = "WaitingForActivation"
-     c.Upper = "ALICE"
+     c.Home.City = "Toronto"
+     c.Scores["q2"] = 20
+     c.Upper = "<error: 'Upper' is a computed property; the cordebug engine never runs getters>"
 threads:
-     * 2662 Main Thread: Shop.Program.Process()  Program.cs:38
-       2685 worker-1: System.Threading.Thread.Sleep()
+     * 2753 : Shop.Program.Process()  Program.cs:38
+       2765 : (no managed frames)
+       2767 worker-1: System.Threading.Thread.Sleep()
+       2766 : (no managed frames)

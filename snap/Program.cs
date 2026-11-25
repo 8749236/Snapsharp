@@ -2,7 +2,8 @@
 // as AI-readable JSON, and view it later. Drives netcoredbg (https://github.com/Samsung/netcoredbg) over GDB/MI.
 //
 //   snap run  <app.dll> [--break File.cs:LINE ...] [--on-exception [Type,...]] [options] [-- app args...]
-//   snap view <snapshot.json> [--hit N]
+//   snap view <snapshot.json> [--hit N] [--json]
+//   snap diff <snapshot.json> [<other.json>] --hit A --hit B
 //
 // What gets captured for an object (the "safe by default, whitelist the rest" rule):
 //   * public fields
@@ -74,6 +75,10 @@ static class Program
               --out FILE             output file (default: snap-<timestamp>.json)
               --netcoredbg PATH      path to netcoredbg (default: $NETCOREDBG, then PATH)
               --dotnet PATH          path to dotnet host (default: dotnet on PATH)
+              --engine E             cordebug (default: ICorDebug directly, never runs getters, supports .NET Framework)
+                                     or netcoredbg (drives netcoredbg over MI; evaluates auto-property getters)
+              --dbgshim PATH         dbgshim library for the cordebug engine (default: $DBGSHIM, next to netcoredbg)
+              --framework            treat the program as .NET Framework (auto-detected: .exe without runtimeconfig.json)
             """);
         return 1;
     }
@@ -91,7 +96,9 @@ static class RunCommand
 {
     public static int Execute(string[] args)
     {
-        string? dll = null, outFile = null, ncdbPath = null, dotnetPath = null, onException = null;
+        string? dll = null, outFile = null, ncdbPath = null, dotnetPath = null, onException = null, dbgshim = null;
+        string engine = "cordebug";
+        bool? framework = null;
         var breaks = new List<string>();
         var watches = new List<string>();
         var appArgs = new List<string>();
@@ -118,6 +125,9 @@ static class RunCommand
                 case "--no-eval": noEval = true; break;
                 case "--netcoredbg": ncdbPath = Next(); break;
                 case "--dotnet": dotnetPath = Next(); break;
+                case "--engine": engine = Next(); break;
+                case "--dbgshim": dbgshim = Next(); break;
+                case "--framework": framework = true; break;
                 case "--": appArgs.AddRange(args[(i + 1)..]); i = args.Length; break;
                 default:
                     if (dll == null && !args[i].StartsWith("--")) dll = args[i];
@@ -130,16 +140,42 @@ static class RunCommand
         dll = Path.GetFullPath(dll);
         if (!File.Exists(dll)) throw new SnapException($"not found: {dll}");
 
-        ncdbPath ??= Environment.GetEnvironmentVariable("NETCOREDBG") ?? Util.FindOnPath("netcoredbg")
-            ?? throw new SnapException("netcoredbg not found (use --netcoredbg or set NETCOREDBG)");
-        dotnetPath ??= Util.FindOnPath("dotnet") ?? throw new SnapException("dotnet not found on PATH (use --dotnet)");
+        if (engine is not ("cordebug" or "netcoredbg")) throw new SnapException("--engine must be cordebug or netcoredbg");
+        // .NET Framework programs are .exe files without a runtimeconfig.json next to them.
+        framework ??= dll.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
+            && !File.Exists(Path.ChangeExtension(dll, ".runtimeconfig.json"));
+        if (framework == true && engine == "netcoredbg") throw new SnapException("netcoredbg cannot debug .NET Framework programs; use --engine cordebug");
         outFile ??= $"snap-{DateTime.Now:yyyyMMdd-HHmmss}.json";
 
         var settings = new Settings(frames, budget, maxString, maxChildren, depth, noEval, watches);
+        JsonArray hitsArr;
+        SortedSet<string> sourceFiles;
+        int captured;
+        if (engine == "cordebug")
+        {
+            var cor = new Snap.CorDebug.CorEngine(new Snap.CorDebug.CorOptions(dll, appArgs, framework == true, breaks, onException,
+                hits, settings, dbgshim, dotnetPath));
+            captured = cor.Run();
+            Console.Error.WriteLine("snap: program exited");
+            hitsArr = cor.Hits;
+            sourceFiles = cor.SourceFiles;
+        }
+        else
+            (hitsArr, sourceFiles, captured) = RunNetcoredbg(dll, appArgs, breaks, onException, hits, settings, ncdbPath, dotnetPath);
+
+        WriteDoc(outFile, dll, appArgs, breaks, onException, watches, settings, engine, hitsArr, sourceFiles, captured);
+        return 0;
+    }
+
+    static (JsonArray, SortedSet<string>, int) RunNetcoredbg(string dll, List<string> appArgs, List<string> breaks, string? onException,
+        int hits, Settings settings, string? ncdbPath, string? dotnetPath)
+    {
+        ncdbPath ??= Environment.GetEnvironmentVariable("NETCOREDBG") ?? Util.FindOnPath("netcoredbg")
+            ?? throw new SnapException("netcoredbg not found (use --netcoredbg or set NETCOREDBG)");
+        dotnetPath ??= Util.FindOnPath("dotnet") ?? throw new SnapException("dotnet not found on PATH (use --dotnet)");
         var rules = new TypeRules(dll);
         var hitsArr = new JsonArray();
         var sourceFiles = new SortedSet<string>();
-
         using var mi = new MiSession(ncdbPath, Path.GetDirectoryName(dll)!);
         mi.Command($"-file-exec-and-symbols {Util.MiQuote(dotnetPath)}");
         mi.Command($"-exec-arguments {string.Join(' ', new[] { dll }.Concat(appArgs).Select(Util.MiQuote))}");
@@ -196,7 +232,12 @@ static class RunCommand
             }
             mi.Command("-exec-continue");
         }
+        return (hitsArr, sourceFiles, captured);
+    }
 
+    static void WriteDoc(string outFile, string dll, List<string> appArgs, List<string> breaks, string? onException, List<string> watches,
+        Settings st, string engine, JsonArray hitsArr, SortedSet<string> sourceFiles, int captured)
+    {
         var doc = new JsonObject
         {
             ["tool"] = "snap",
@@ -209,8 +250,9 @@ static class RunCommand
                 ["breakpoints"] = Util.ToJsonArray(breaks),
                 ["onException"] = onException,
                 ["watches"] = Util.ToJsonArray(watches),
-                ["frames"] = frames, ["budget"] = budget, ["maxString"] = maxString,
-                ["maxChildren"] = maxChildren, ["depth"] = depth, ["noEval"] = noEval,
+                ["engine"] = engine,
+                ["frames"] = st.Frames, ["budget"] = st.Budget, ["maxString"] = st.MaxString,
+                ["maxChildren"] = st.MaxChildren, ["depth"] = st.Depth, ["noEval"] = st.NoEval,
             },
             ["sources"] = new JsonObject(sourceFiles.Where(File.Exists)
                 .Select(f => KeyValuePair.Create(f, (JsonNode?)JsonValue.Create(Util.Sha256(f))))),
@@ -220,7 +262,6 @@ static class RunCommand
         Console.Error.WriteLine($"snap: wrote {captured} capture(s) to {Path.GetFullPath(outFile)}");
         if (captured == 0)
             Console.Error.WriteLine("snap: nothing was captured: check the breakpoint file name/line (the code must be reached), or the exception filter");
-        return 0;
     }
 }
 
@@ -239,11 +280,21 @@ sealed class Capturer(MiSession mi, TypeRules rules, Settings s)
         var stack = Frames(thread);
 
         var framesJson = new JsonArray();
+        int userFrames = 0, external = 0;
+        string? externalTop = null;
+        void FlushExternal()
+        {
+            if (external == 0) return;
+            framesJson.Add(new JsonObject { ["externalCode"] = external, ["top"] = externalTop });
+            external = 0; externalTop = null;
+        }
         foreach (var f in stack)
         {
             int level = int.Parse(f.Str("level") ?? "0");
             var file = f.Str("fullname") ?? f.Str("file");
-            if (file != null) sourceFiles.Add(file);
+            if (file == null) { if (external++ == 0) externalTop = f.Str("func"); continue; } // fold "External Code"
+            FlushExternal();
+            sourceFiles.Add(file);
             var fj = new JsonObject
             {
                 ["level"] = level,
@@ -251,18 +302,19 @@ sealed class Capturer(MiSession mi, TypeRules rules, Settings s)
                 ["file"] = file,
                 ["line"] = int.TryParse(f.Str("line"), out var ln) ? ln : null,
             };
-            if (level < s.Frames && file != null) // frames without source (framework code) get no locals
+            if (userFrames++ < s.Frames) // --frames counts frames with source
             {
                 var locals = new JsonObject();
                 var vars = mi.Command($"-stack-list-variables --thread {thread} --frame {level} --no-values")
                     .Results.GetValueOrDefault("variables") as List<object?> ?? [];
                 foreach (var v in vars.OfType<MiTuple>())
-                    if (v.Str("name") is string name && !(name == "$exception" && level > 0))
+                    if (v.Str("name") is string name && !(name == "$exception" && userFrames > 1))
                         locals[name] = CaptureRoot(name, thread, level, NoFuncEval);
                 fj["locals"] = locals;
             }
             framesJson.Add(fj);
         }
+        FlushExternal();
 
         var hit = new JsonObject
         {
@@ -403,6 +455,7 @@ sealed class Capturer(MiSession mi, TypeRules rules, Settings s)
         }
 
         var kind = Kind(type);
+        if (numChild == 0 && kind is ValueKind.Array or ValueKind.List or ValueKind.HashSet) { budget.Used += 2; return new JsonArray(); }
         bool expandable = numChild > 0 && (kind != ValueKind.Object || value == "{" + type + "}");
         if (!expandable)
         {
@@ -806,6 +859,7 @@ static class ViewCommand
             Console.WriteLine($"=== #{hit["index"]}  {what}  (thread {hit["threadId"]}, {hit["time"]})");
             foreach (var f in hit["frames"]?.AsArray() ?? [])
             {
+                if (f?["externalCode"] is JsonNode ext) { Console.WriteLine($"    [external code: {ext} frame(s), top: {f["top"]}]"); continue; }
                 var loc = f?["file"] is null ? "[no source]" : $"{Path.GetFileName(f["file"]!.ToString())}:{f["line"]}";
                 Console.WriteLine($"#{f?["level"]}  {f?["function"]}  {loc}");
                 foreach (var (name, value) in f?["locals"]?.AsObject() ?? new JsonObject()) PrintVar(name, value, "     ");

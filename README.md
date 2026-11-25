@@ -1,103 +1,104 @@
-# snap v2
+# snap v3
 
 断点命中或抛异常时，把调试器"那一刻"看到的东西（调用栈、局部变量、watch、线程）存成给 AI 读的 JSON，之后可以随时查看、对比。相当于给 AI 用的轻量版 "Save Dump As"。
 
-底层驱动 [netcoredbg](https://github.com/Samsung/netcoredbg)（MIT），走它的 GDB/MI 接口。除 .NET 8 SDK 外不依赖任何 NuGet 包。目前只支持 .NET（Core/5+），不支持 .NET Framework（netcoredbg 本身不支持）。
+v3 新增了一个**直接基于 `ICorDebug` 的引擎**（默认使用）：不再经过 netcoredbg，**从不在被调试进程里执行任何代码**，速度快几十倍，同时有了 .NET Framework 的入口（在 Windows 上，尚未实测）。
 
 ## 用法
 
 ```bash
-export NETCOREDBG=/path/to/netcoredbg/netcoredbg     # 或者每次传 --netcoredbg
+export NETCOREDBG=/path/to/netcoredbg/netcoredbg   # cordebug 引擎只借用它旁边的 libdbgshim.so；也可以用 --dbgshim 指定
 cd snap && dotnet build -c Release && cd ..
 SNAP="dotnet snap/bin/Release/net8.0/Snap.dll"
 
-# 断点 + 异常触发，外加两个 watch
-$SNAP run App.dll --break Program.cs:38 --on-exception --watch "c.Pending.Status" --out s.json -- app参数
-
+$SNAP run App.dll --break Program.cs:38 --on-exception --watch "order.Items[0].Sku" --out s.json -- app参数
 $SNAP view s.json                    # 人看：树状文本
-$SNAP view s.json --hit 2 --json     # 给 AI：单次命中的紧凑 JSON（可以直接管道给模型）
-$SNAP diff s.json --hit 1 --hit 3    # 两次命中之间哪些值变了（也可以跨两个文件）
+$SNAP view s.json --hit 2 --json     # 给 AI：单次命中的紧凑 JSON
+$SNAP diff s.json --hit 1 --hit 3    # 两次命中之间哪些值变了
 ```
 
-`--on-exception` 后面可以跟类型名过滤，用逗号分隔，短名也行：`--on-exception InvalidOperationException,KeyNotFoundException`。
+除 .NET 8 SDK 外不依赖任何 NuGet 包。`Snap.dll` 是跨平台的，Windows 上同样用 `dotnet Snap.dll` 运行。
+
+## 两个引擎
+
+| | `--engine cordebug`（默认） | `--engine netcoredbg` |
+|---|---|---|
+| 实现 | 直接调用 CLR 调试 API（手写的 COM 互操作，照 `cordebug.idl` 写的） | 通过 GDB/MI 驱动 netcoredbg |
+| 自动属性 | **直接读 backing field**，不执行 getter | 对 getter 做 func eval |
+| 执行被调试代码 | **从不**，所以没有副作用，捕获期间也不会触发 GC | 会执行自动属性 getter 和 watch 表达式 |
+| 速度（示例程序） | 首次 110–170 ms，之后每次 **1–10 ms** | 首次 300–1000 ms，之后每次 15–470 ms |
+| .NET Framework | 有入口（Windows），**尚未实测** | 不支持 |
+| watch 表达式 | 成员路径：`a.b[0].c`、`map["key"]`。可以访问任意可见性的字段和自动属性；手写 getter 会报错，不执行 | 完整的 C# 表达式，可以执行 getter |
+
+两个引擎在 4 个示例程序上抓到的局部变量**逐字段一致**，唯一的差别是多维数组：cordebug 输出成嵌套形式 `[[1,2,3],[4,5,6]]`，netcoredbg 输出成平铺的 `[1,…,6]`。
 
 ## 采集规则："默认只抓确定安全的，其他的用白名单补"
-
-对每个对象：
 
 | 成员 | 处理方式 |
 |---|---|
 | public 字段 | 采集 |
-| public **自动属性**：有 `<Name>k__BackingField`，**并且** getter 带 `[CompilerGenerated]` | 单独求值采集。这种 getter 只有一句 `return 字段`，不可能有副作用 |
-| 手写 getter 的属性 | 不求值，名字列进 `$notEvaluated`，方便知道还能 watch 什么 |
-| 私有/internal 成员 | 不要 |
-| `List<T>` / `Dictionary<K,V>` / `HashSet<T>` / 数组 | 读内部存储，输出成 JSON 数组或对象 |
-| `DateTime` / `TimeSpan` / `Guid` / `DateTimeOffset` | 在 snap 这边用私有字段还原成字符串（被调试进程里不执行任何代码） |
-| 其他框架类型 | 基本是黑盒。框架里的属性全是手写 getter，比如 `Task.Result`、`Lazy.Value` 会被这条规则自动排除，不用写特例 |
+| public **自动属性**（有 `<Name>k__BackingField`，并且 getter 带 `[CompilerGenerated]`） | cordebug：读 backing field；netcoredbg：执行 getter |
+| 手写 getter | 不读，名字列进 `$notEvaluated`（只对你自己的类型列，框架类型不列） |
+| 私有 / internal | 不要 |
+| `List` / `Dictionary` / `HashSet` / 数组 | 读内部存储；多维数组按维度嵌套 |
+| `DateTime` / `TimeSpan` / `Guid` / `DateTimeOffset` / `decimal` / 枚举 / 可空 / 装箱值 | 用私有字段还原成值 |
+| 框架类型 | 基本是黑盒。例外：`Exception.Message/InnerException`、`Thread.Name/ManagedThreadId`、`KeyValuePair.Key/Value` 直接读私有字段；`Task.Status`、`Lazy.IsValueCreated` 照 BCL getter 的逻辑从私有字段算出来 |
 
-例外：少量已知无副作用的框架 getter 也会求值，包括 `Exception.Message/InnerException`、`Task.Status`、`Lazy.IsValueCreated`、`Thread.Name/ManagedThreadId`、`KeyValuePair.Key/Value`。
+框架内部字段名在 .NET 和 .NET Framework 之间不一样（`_entries` 和 `entries`、`_dateData` 和 `dateData`、`_flags/_hi32/_lo64` 和 `flags/hi/lo/mid`……），两种都兼容。
 
-`--watch EXPR` 允许执行 getter，用来查看规则过滤掉的东西。`--no-eval` 则完全不执行任何 getter，连自动属性也不求值。
+## 编译器生成的代码（cordebug 引擎）
 
-成员是不是自动属性、可见性如何，这些信息不是从 netcoredbg 拿的（它既隐藏 backing field，也不给可见性），而是 snap 在自己进程里用反射读被调试程序 dll 的元数据得到的。如果类型解析失败，就退回按命名规范判断：只保留首字母大写、而且不需要求值的成员。
+- **async / 迭代器方法**：局部变量被提升到状态机的字段里（`<loaded>5__2`），会还原成原来的名字显示。函数名 `<LoadAsync>d__3.MoveNext()` 显示成 `Service.LoadAsync() [async]`，迭代器标 `[iterator]`
+- **lambda**：被捕获的变量展平成局部变量，包括闭包对象又被提升进 async 状态机这种嵌套情况
+- **外部代码**：连续的框架帧折叠成一条 `{"externalCode": 10, "top": "…"}`（类似 IDE 里的 "External Code"）。`--frames N` 按有源码的帧来计数
+- **重复的异常**：同一个异常对象被再次抛出时（rethrow、async 里的 `ExceptionDispatchInfo.Throw`），只记录一次
 
 ## 体积控制
 
-- `--max-string 1000`：字符串截到 1000 个字符，末尾加上 `…TRUNCATED`
-- `--budget 2000`：每个变量最多约 2000 个 JSON 字符，**广度优先**展开。先列出所有顶层成员，预算还有剩余再往下一层。没展开的对象写成 `{"$type": ..., "$truncated": "budget"}`，集合末尾写 `"…(N more items …)"`。结果始终是合法 JSON
-- `--max-children 50`、`--depth 6`：兜底上限
-- `--frames 3`：只抓栈顶 3 帧的局部变量。调用栈本身总是完整记录；线程列表只记每个线程栈顶的 8 帧
+- `--max-string 1000`：字符串截断，末尾加 `…TRUNCATED`
+- `--budget 2000`：每个变量最多约 2000 个 JSON 字符，广度优先展开，结果始终是合法 JSON
+- `--max-children 50`、`--depth 6`、`--frames 3`
 
-示例程序的实测：一次命中、十几个局部变量（包括 300 个元素的 List 和 Dictionary），JSON 大约 10KB。
+## .NET Framework（cordebug 引擎，Windows）
 
-## 输出格式（每次命中）
+`.exe` 旁边如果没有 `runtimeconfig.json`，会自动当作 Framework 程序处理（也可以加 `--framework` 强制）。启动路径是 `mscoree!CLRCreateInstance → ICLRMetaHost.GetRuntime("v4.0.30319") → ICLRRuntimeInfo.GetInterface(CLSID_CLRDebuggingLegacy) → ICorDebug.CreateProcess`，后面的断点和读值逻辑跟 .NET 完全共用。
 
-```json
-{
-  "index": 2, "trigger": "exception",
-  "exception": {"type": "System.InvalidOperationException", "message": "attempt 2 failed for Alice", "stage": "throw"},
-  "location": "Program.cs:37", "threadId": "409",
-  "frames": [{"level": 0, "function": "Shop.Program.Process()", "file": "...", "line": 37,
-              "locals": {"c": {"$type": "Shop.Customer", "Name": "Alice", "Tags": ["vip","early"], "$notEvaluated": ["Upper"]}, "attempt": 2}}],
-  "watches": {"c.Pending.Status": "WaitingForActivation"},
-  "threads": [{"id": "409", "name": "Main Thread", "current": true, "frames": ["Shop.Program.Process()  Program.cs:37"]}]
-}
-```
+**这部分代码只做到了编译通过，还没有在 Windows 上跑过。** 第一次试的时候要注意：
+- snap 的位数要和目标程序一致：AnyCPU + Prefer32Bit 的老项目实际以 32 位运行，这时需要用 x86 的 dotnet 来跑 snap
+- 只支持 portable PDB：老式 csproj 要加 `<DebugType>portable</DebugType>`。遇到 Windows PDB 时 snap 会给出提示
+- 如果在 `CLRCreateInstance`、`GetRuntime`、`CreateProcess` 这几步报错，错误信息里会带上 HRESULT
 
-文件头部还记录了程序 dll 和所有涉及的源文件的 sha256，以及 git commit。`view` 时如果这些文件已经变了，会给出警告。
+## 一路上发现的坑
 
-## 一路上发现的 netcoredbg 特性（都是实测出来的，文档里没写）
+netcoredbg 的（已绕开）：
+1. MI 的 `--evalFlags 128` 可以关闭隐式求值，DAP 没有对应开关
+2. 变量对象的 evalFlags 在创建时就固定了，之后改不了
+3. `-var-delete` 会导致新变量对象撞名
+4. backing field 被隐藏，也没法用表达式访问
+5. 异常断点只认完整类型名
+6. 被调试程序的输出走 `=message` 记录
 
-1. **MI 的 `--evalFlags 128` 可以关闭隐式函数求值**，DAP 接口没有对应的开关，所以 snap 用 MI。
-2. **变量对象的 evalFlags 在创建时就固定了**：用 128 创建的对象，之后列子项时再传 `--evalFlags 0` 也没用。所以自动属性要用表达式路径（`c.Home.City`）单独创建，而且必须带上 `--thread/--frame`，否则会在第 0 帧求值。
-3. **`-var-delete` 会导致撞名**：新对象按"当前对象数+1"命名，删掉根对象后子对象还在，下一个新名字就会和它们撞上。所以 snap 从不删除变量对象。
-4. **backing field 不在子项列表里**，`c.<Name>k__BackingField` 也没法求值（会被当成 C# 语法错误）。
-5. **异常断点只认完整类型名**，所以 snap 统一用 `throw *` 停下，再自己按名字过滤。
-6. **被调试程序的输出走 `=message` 记录**，snap 会转发到 stderr，前缀是 `[app]`。
-7. `string.Length` 这种表达式求值会失败；私有字段路径（`c.Tags._items[1]`）倒是可以。
-
-## 性能
-
-func eval 是主要开销：每个自动属性都要劫持一次线程去跑 getter。示例程序（十几个局部变量）一次命中约 0.8–1 秒，`--no-eval` 约 0.4 秒。
-
-试过一个优化：如果某个类型的所有 getter 都是编译器生成的，就一次性列出所有子项并顺便求值。结果输出一致，**但更慢了**。说明瓶颈在 func eval 本身，不在 MI 的往返次数，所以已经撤掉。
+ICorDebug 引擎的：
+7. NuGet 用不了（被代理拦了），所以 COM 接口是照着 `cordebug.idl` 手写的。.NET 8 的 `[GeneratedComInterface]` 在 Linux 上也能用
+8. 所有接口必须按 IDL 的 vtable 顺序列出全部方法，用不到的方法也得占位，否则调用会错位
+9. 用 dbgshim 的 `RegisterForRuntimeStartup` 时，要在启动回调里完成 `Initialize`/`SetManagedHandler`/`DebugActiveProcess`，否则可能错过早期加载的模块
+10. 性能结论：netcoredbg 的瓶颈在 func eval 本身，不在 MI 往返。直接读字段把这部分开销整个去掉了
 
 ## 已知限制
 
-- 只抓停下的那个线程的局部变量，其他线程只记调用栈
-- 不检测循环引用：没有对象地址，只能靠 depth 和 budget 截断（见示例里的环形链表）
+- 只抓停下的那个线程的局部变量
+- 不检测循环引用（只要值，不要地址）：靠 depth 和 budget 截断
 - 静态成员不抓
-- 老式写法的属性（`get { return _name; }`）会被当成手写 getter 跳过。以后可以按 IL 判断"只返回一个字段"的平凡 getter 来补上
-- 依赖反射加载被调试程序的 dll：如果目标框架比 snap 自己用的新（比如 net9 程序配 net8 的 snap），可能会解析失败，退回命名规范判断
-
-## 下一步方向
-
-- **自己写一个 `ICorDebug` 后端**：直接按元数据读 backing field（不需要 func eval，更快也更安全），能拿到对象地址（可以检测循环引用，也能和 dump 关联），还能同时支持 .NET Framework
-- 包一层 MCP，让 AI 自己决定在哪打断点、watch 什么
+- 老式写法的属性（`get { return _name; }`）会被当成手写 getter 跳过
+- cordebug 引擎的 watch 只支持成员路径，不执行 getter
+- 被调试程序的输出直接写到终端，不加 `[app]` 前缀，也拿不到退出码
 
 ## 文件
 
-- `snap/Program.cs`：整个工具
-- `samples/Sample2`：自动属性、Task、Lazy、异常、长字符串、环形链表、后台线程
-- `samples/Sample3`：各种边角类型（接口、继承、泛型、嵌套类、struct、元组、可空、DateTime/Guid/TimeSpan、HashSet、300 个元素的集合、装箱）
-- `examples/`：上面两个示例的快照 JSON、`view` 输出和 `diff` 输出
+- `snap/Program.cs`：命令行、netcoredbg 引擎、view/diff
+- `snap/CorDebug/Interop.cs`：ICorDebug 和 .NET Framework 宿主接口的 COM 定义
+- `snap/CorDebug/Engine.cs`：启动（dbgshim / Framework）、回调、断点绑定、栈、展平编译器生成的代码
+- `snap/CorDebug/Symbols.cs`：portable PDB 和元数据（`System.Reflection.Metadata`）
+- `snap/CorDebug/Reader.cs`：读值并转成 JSON
+- `samples/`：Sample2（自动属性、Task、Lazy、异常）、Sample3（边角类型）、Sample4（async、lambda、类库、未处理异常）、Sample5（struct、ref/out、泛型方法、迭代器、多维数组）
+- `examples/`：cordebug 引擎在这几个示例上的快照、`view` 输出和 `diff` 输出

@@ -1,7 +1,7 @@
 {
   "tool": "snap",
   "formatVersion": 2,
-  "createdAt": "2026-11-25T10:08:10.2444860-05:00",
+  "createdAt": "2026-11-25T10:47:13.1381636-05:00",
   "program": {
     "path": "/path/to/Sample3/bin/Debug/net8.0/Sample3.dll",
     "sha256": "9478bbcee9f8d004e8e6461dcfbcad47794ea06902960c03f591d9074aed976d",
@@ -14,6 +14,7 @@
     ],
     "onException": null,
     "watches": [],
+    "engine": "cordebug",
     "frames": 1,
     "budget": 2000,
     "maxString": 1000,
@@ -28,10 +29,10 @@
     {
       "index": 1,
       "trigger": "breakpoint",
-      "time": "2026-11-25T10:08:10.1812274-05:00",
       "breakpoint": "Program.cs:37",
+      "time": "2026-11-25T10:47:13.0611995-05:00",
       "location": "Program.cs:37",
-      "threadId": "2724",
+      "threadId": "2803",
       "frames": [
         {
           "level": 0,
@@ -368,12 +369,24 @@
       ],
       "threads": [
         {
-          "id": "2724",
-          "name": "Main Thread",
+          "id": "2803",
+          "name": null,
           "current": true,
           "frames": [
             "Edge.Program.Main()  Program.cs:37"
           ]
+        },
+        {
+          "id": "2816",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "2815",
+          "name": null,
+          "current": false,
+          "frames": []
         }
       ]
     }

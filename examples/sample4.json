@@ -1,0 +1,544 @@
+{
+  "tool": "snap",
+  "formatVersion": 2,
+  "createdAt": "2026-11-25T10:47:13.7790923-05:00",
+  "program": {
+    "path": "/path/to/Sample4/bin/Debug/net8.0/Sample4.dll",
+    "sha256": "42f50a5b5231b3bdffd503fe7553bd963731f9e8a5a24fee3913b38eb95aeba9",
+    "args": []
+  },
+  "git": null,
+  "settings": {
+    "breakpoints": [
+      "Program.cs:17",
+      "Program.cs:32",
+      "Pricing.cs:8"
+    ],
+    "onException": "*",
+    "watches": [],
+    "engine": "cordebug",
+    "frames": 3,
+    "budget": 2000,
+    "maxString": 1000,
+    "maxChildren": 50,
+    "depth": 6,
+    "noEval": false
+  },
+  "sources": {
+    "/path/to/Sample4/Program.cs": "78a54e497ab8e0ff088ec2c05c46ebf28918e130f87c09778e5609afe36e9c40"
+  },
+  "hits": [
+    {
+      "index": 1,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:17",
+      "time": "2026-11-25T10:47:13.6030591-05:00",
+      "location": "Program.cs:17",
+      "threadId": "2860",
+      "frames": [
+        {
+          "level": 0,
+          "function": "Async.Service.LoadAsync() [async]",
+          "file": "/path/to/Sample4/Program.cs",
+          "line": 17,
+          "locals": {
+            "id": 4,
+            "user": "alice",
+            "this": {
+              "$type": "Async.Service",
+              "Name": "svc"
+            },
+            "start": 40,
+            "loaded": 45,
+            "label": "svc:45"
+          }
+        },
+        {
+          "externalCode": 10,
+          "top": "System.Threading.ExecutionContext.RunInternal()"
+        }
+      ],
+      "threads": [
+        {
+          "id": "2862",
+          "name": ".NET TP Gate",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+          ]
+        },
+        {
+          "id": "2857",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "2858",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "2860",
+          "name": ".NET TP Worker",
+          "current": true,
+          "frames": [
+            "Async.Service.LoadAsync() [async]  Program.cs:17",
+            "System.Threading.ExecutionContext.RunInternal()",
+            "System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AsyncStateMachineBox.MoveNext()",
+            "System.Threading.Tasks.AwaitTaskContinuation.RunOrScheduleAction()",
+            "System.Threading.Tasks.Task.RunContinuations()",
+            "System.Threading.Tasks.Task.TrySetResult()",
+            "System.Threading.Tasks.Task.DelayPromise.CompleteTimedOut()",
+            "System.Threading.TimerQueueTimer.Fire()"
+          ]
+        },
+        {
+          "id": "2859",
+          "name": ".NET Timer",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.TimerQueue.TimerThread()"
+          ]
+        },
+        {
+          "id": "2845",
+          "name": null,
+          "current": false,
+          "frames": [
+            "System.Threading.Monitor.Wait()",
+            "System.Threading.ManualResetEventSlim.Wait()",
+            "System.Threading.Tasks.Task.SpinThenBlockingWait()",
+            "System.Threading.Tasks.Task.InternalWaitCore()",
+            "System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification()",
+            "Async.Program.Main() [entry]"
+          ]
+        },
+        {
+          "id": "2861",
+          "name": ".NET TP Worker",
+          "current": false,
+          "frames": [
+            "System.Threading.LowLevelSpinWaiter.Wait()",
+            "System.Threading.LowLevelLifoSemaphore.Wait()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:32",
+      "time": "2026-11-25T10:47:13.6775145-05:00",
+      "location": "Program.cs:32",
+      "threadId": "2860",
+      "frames": [
+        {
+          "level": 0,
+          "function": "Async.Program.Main.lambda()",
+          "file": "/path/to/Sample4/Program.cs",
+          "line": 32,
+          "locals": {
+            "threshold": 3,
+            "r": 45,
+            "x": 1,
+            "doubled": 2
+          }
+        },
+        {
+          "externalCode": 2,
+          "top": "System.Linq.Enumerable.WhereArrayIterator.ToList()"
+        },
+        {
+          "level": 3,
+          "function": "Async.Program.Main() [async]",
+          "file": "/path/to/Sample4/Program.cs",
+          "line": 29,
+          "locals": {
+            "threshold": 3,
+            "r": 45,
+            "svc": {
+              "$type": "Async.Service",
+              "Name": "svc"
+            },
+            "picked": null,
+            "total": 0
+          }
+        },
+        {
+          "externalCode": 7,
+          "top": "System.Threading.ExecutionContext.RunInternal()"
+        },
+        {
+          "level": 11,
+          "function": "Async.Service.LoadAsync() [async]",
+          "file": "/path/to/Sample4/Program.cs",
+          "line": 19,
+          "locals": {
+            "id": 4,
+            "user": "alice",
+            "this": {
+              "$type": "Async.Service",
+              "Name": "svc"
+            },
+            "start": 40,
+            "loaded": 45,
+            "label": null
+          }
+        },
+        {
+          "externalCode": 10,
+          "top": "System.Threading.ExecutionContext.RunInternal()"
+        }
+      ],
+      "threads": [
+        {
+          "id": "2862",
+          "name": ".NET TP Gate",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+          ]
+        },
+        {
+          "id": "2857",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "2858",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "2860",
+          "name": ".NET TP Worker",
+          "current": true,
+          "frames": [
+            "Async.Program.Main.lambda()  Program.cs:32",
+            "System.Linq.Enumerable.WhereArrayIterator.ToList()",
+            "System.Linq.Enumerable.ToList()",
+            "Async.Program.Main() [async]  Program.cs:29",
+            "System.Threading.ExecutionContext.RunInternal()",
+            "System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AsyncStateMachineBox.MoveNext()",
+            "System.Threading.Tasks.AwaitTaskContinuation.RunOrScheduleAction()",
+            "System.Threading.Tasks.Task.RunContinuations()"
+          ]
+        },
+        {
+          "id": "2859",
+          "name": ".NET Timer",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.TimerQueue.TimerThread()"
+          ]
+        },
+        {
+          "id": "2845",
+          "name": null,
+          "current": false,
+          "frames": [
+            "System.Threading.Monitor.Wait()",
+            "System.Threading.ManualResetEventSlim.Wait()",
+            "System.Threading.Tasks.Task.SpinThenBlockingWait()",
+            "System.Threading.Tasks.Task.InternalWaitCore()",
+            "System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification()",
+            "Async.Program.Main() [entry]"
+          ]
+        },
+        {
+          "id": "2861",
+          "name": ".NET TP Worker",
+          "current": false,
+          "frames": [
+            "System.Threading.LowLevelSpinWaiter.Wait()",
+            "System.Threading.LowLevelLifoSemaphore.Wait()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:32",
+      "time": "2026-11-25T10:47:13.6853036-05:00",
+      "location": "Program.cs:32",
+      "threadId": "2860",
+      "frames": [
+        {
+          "level": 0,
+          "function": "Async.Program.Main.lambda()",
+          "file": "/path/to/Sample4/Program.cs",
+          "line": 32,
+          "locals": {
+            "threshold": 3,
+            "r": 45,
+            "x": 5,
+            "doubled": 10
+          }
+        },
+        {
+          "externalCode": 2,
+          "top": "System.Linq.Enumerable.WhereArrayIterator.ToList()"
+        },
+        {
+          "level": 3,
+          "function": "Async.Program.Main() [async]",
+          "file": "/path/to/Sample4/Program.cs",
+          "line": 29,
+          "locals": {
+            "threshold": 3,
+            "r": 45,
+            "svc": {
+              "$type": "Async.Service",
+              "Name": "svc"
+            },
+            "picked": null,
+            "total": 0
+          }
+        },
+        {
+          "externalCode": 7,
+          "top": "System.Threading.ExecutionContext.RunInternal()"
+        },
+        {
+          "level": 11,
+          "function": "Async.Service.LoadAsync() [async]",
+          "file": "/path/to/Sample4/Program.cs",
+          "line": 19,
+          "locals": {
+            "id": 4,
+            "user": "alice",
+            "this": {
+              "$type": "Async.Service",
+              "Name": "svc"
+            },
+            "start": 40,
+            "loaded": 45,
+            "label": null
+          }
+        },
+        {
+          "externalCode": 10,
+          "top": "System.Threading.ExecutionContext.RunInternal()"
+        }
+      ],
+      "threads": [
+        {
+          "id": "2862",
+          "name": ".NET TP Gate",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+          ]
+        },
+        {
+          "id": "2857",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "2858",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "2860",
+          "name": ".NET TP Worker",
+          "current": true,
+          "frames": [
+            "Async.Program.Main.lambda()  Program.cs:32",
+            "System.Linq.Enumerable.WhereArrayIterator.ToList()",
+            "System.Linq.Enumerable.ToList()",
+            "Async.Program.Main() [async]  Program.cs:29",
+            "System.Threading.ExecutionContext.RunInternal()",
+            "System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AsyncStateMachineBox.MoveNext()",
+            "System.Threading.Tasks.AwaitTaskContinuation.RunOrScheduleAction()",
+            "System.Threading.Tasks.Task.RunContinuations()"
+          ]
+        },
+        {
+          "id": "2859",
+          "name": ".NET Timer",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.TimerQueue.TimerThread()"
+          ]
+        },
+        {
+          "id": "2845",
+          "name": null,
+          "current": false,
+          "frames": [
+            "System.Threading.Monitor.Wait()",
+            "System.Threading.ManualResetEventSlim.Wait()",
+            "System.Threading.Tasks.Task.SpinThenBlockingWait()",
+            "System.Threading.Tasks.Task.InternalWaitCore()",
+            "System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification()",
+            "Async.Program.Main() [entry]"
+          ]
+        },
+        {
+          "id": "2861",
+          "name": ".NET TP Worker",
+          "current": false,
+          "frames": [
+            "System.Threading.LowLevelSpinWaiter.Wait()",
+            "System.Threading.LowLevelLifoSemaphore.Wait()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:32",
+      "time": "2026-11-25T10:47:13.6924339-05:00",
+      "location": "Program.cs:32",
+      "threadId": "2860",
+      "frames": [
+        {
+          "level": 0,
+          "function": "Async.Program.Main.lambda()",
+          "file": "/path/to/Sample4/Program.cs",
+          "line": 32,
+          "locals": {
+            "threshold": 3,
+            "r": 45,
+            "x": 2,
+            "doubled": 4
+          }
+        },
+        {
+          "externalCode": 2,
+          "top": "System.Linq.Enumerable.WhereArrayIterator.ToList()"
+        },
+        {
+          "level": 3,
+          "function": "Async.Program.Main() [async]",
+          "file": "/path/to/Sample4/Program.cs",
+          "line": 29,
+          "locals": {
+            "threshold": 3,
+            "r": 45,
+            "svc": {
+              "$type": "Async.Service",
+              "Name": "svc"
+            },
+            "picked": null,
+            "total": 0
+          }
+        },
+        {
+          "externalCode": 7,
+          "top": "System.Threading.ExecutionContext.RunInternal()"
+        },
+        {
+          "level": 11,
+          "function": "Async.Service.LoadAsync() [async]",
+          "file": "/path/to/Sample4/Program.cs",
+          "line": 19,
+          "locals": {
+            "id": 4,
+            "user": "alice",
+            "this": {
+              "$type": "Async.Service",
+              "Name": "svc"
+            },
+            "start": 40,
+            "loaded": 45,
+            "label": null
+          }
+        },
+        {
+          "externalCode": 10,
+          "top": "System.Threading.ExecutionContext.RunInternal()"
+        }
+      ],
+      "threads": [
+        {
+          "id": "2862",
+          "name": ".NET TP Gate",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+          ]
+        },
+        {
+          "id": "2857",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "2858",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "2860",
+          "name": ".NET TP Worker",
+          "current": true,
+          "frames": [
+            "Async.Program.Main.lambda()  Program.cs:32",
+            "System.Linq.Enumerable.WhereArrayIterator.ToList()",
+            "System.Linq.Enumerable.ToList()",
+            "Async.Program.Main() [async]  Program.cs:29",
+            "System.Threading.ExecutionContext.RunInternal()",
+            "System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AsyncStateMachineBox.MoveNext()",
+            "System.Threading.Tasks.AwaitTaskContinuation.RunOrScheduleAction()",
+            "System.Threading.Tasks.Task.RunContinuations()"
+          ]
+        },
+        {
+          "id": "2859",
+          "name": ".NET Timer",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.TimerQueue.TimerThread()"
+          ]
+        },
+        {
+          "id": "2845",
+          "name": null,
+          "current": false,
+          "frames": [
+            "System.Threading.Monitor.Wait()",
+            "System.Threading.ManualResetEventSlim.Wait()",
+            "System.Threading.Tasks.Task.SpinThenBlockingWait()",
+            "System.Threading.Tasks.Task.InternalWaitCore()",
+            "System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification()",
+            "Async.Program.Main() [entry]"
+          ]
+        },
+        {
+          "id": "2861",
+          "name": ".NET TP Worker",
+          "current": false,
+          "frames": [
+            "System.Threading.LowLevelSpinWaiter.Wait()",
+            "System.Threading.LowLevelLifoSemaphore.Wait()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "tool": "snap",
   "formatVersion": 2,
-  "createdAt": "2026-11-25T10:08:08.7502042-05:00",
+  "createdAt": "2026-11-25T10:47:12.4838561-05:00",
   "program": {
     "path": "/path/to/Sample2/bin/Debug/net8.0/Sample2.dll",
     "sha256": "f2e98455ad2ee22551dd7af5e97e94460366a83fc79934d6fa38f1cc732c7664",
@@ -14,9 +14,11 @@
     ],
     "onException": "*",
     "watches": [
-      "c.Pending.Status",
+      "c.Home.City",
+      "c.Scores[\"q2\"]",
       "c.Upper"
     ],
+    "engine": "cordebug",
     "frames": 3,
     "budget": 2000,
     "maxString": 1000,
@@ -31,10 +33,10 @@
     {
       "index": 1,
       "trigger": "breakpoint",
-      "time": "2026-11-25T10:08:08.0768517-05:00",
       "breakpoint": "Program.cs:38",
+      "time": "2026-11-25T10:47:12.3759636-05:00",
       "location": "Program.cs:38",
-      "threadId": "2662",
+      "threadId": "2753",
       "frames": [
         {
           "level": 0,
@@ -114,8 +116,8 @@
           "locals": {
             "bg": {
               "$type": "System.Threading.Thread",
-              "ManagedThreadId": 4,
-              "Name": "worker-1"
+              "Name": "worker-1",
+              "ManagedThreadId": 4
             },
             "c": {
               "$type": "Shop.Customer",
@@ -154,13 +156,14 @@
         }
       ],
       "watches": {
-        "c.Pending.Status": "WaitingForActivation",
-        "c.Upper": "ALICE"
+        "c.Home.City": "Toronto",
+        "c.Scores[\"q2\"]": 20,
+        "c.Upper": "<error: 'Upper' is a computed property; the cordebug engine never runs getters>"
       },
       "threads": [
         {
-          "id": "2662",
-          "name": "Main Thread",
+          "id": "2753",
+          "name": null,
           "current": true,
           "frames": [
             "Shop.Program.Process()  Program.cs:38",
@@ -168,27 +171,39 @@
           ]
         },
         {
-          "id": "2685",
+          "id": "2765",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "2767",
           "name": "worker-1",
           "current": false,
           "frames": [
             "System.Threading.Thread.Sleep()",
-            "Shop.Program.<>c.<Main>b__1_0()  Program.cs:43"
+            "Shop.Program.Main.lambda()  Program.cs:43"
           ]
+        },
+        {
+          "id": "2766",
+          "name": null,
+          "current": false,
+          "frames": []
         }
       ]
     },
     {
       "index": 2,
       "trigger": "exception",
-      "time": "2026-11-25T10:08:08.5191557-05:00",
       "exception": {
         "type": "System.InvalidOperationException",
         "message": "attempt 2 failed for Alice",
         "stage": "throw"
       },
+      "time": "2026-11-25T10:47:12.4386600-05:00",
       "location": "Program.cs:37",
-      "threadId": "2662",
+      "threadId": "2753",
       "frames": [
         {
           "level": 0,
@@ -273,8 +288,8 @@
           "locals": {
             "bg": {
               "$type": "System.Threading.Thread",
-              "ManagedThreadId": 4,
-              "Name": "worker-1"
+              "Name": "worker-1",
+              "ManagedThreadId": 4
             },
             "c": {
               "$type": "Shop.Customer",
@@ -313,13 +328,14 @@
         }
       ],
       "watches": {
-        "c.Pending.Status": "WaitingForActivation",
-        "c.Upper": "ALICE"
+        "c.Home.City": "Toronto",
+        "c.Scores[\"q2\"]": 20,
+        "c.Upper": "<error: 'Upper' is a computed property; the cordebug engine never runs getters>"
       },
       "threads": [
         {
-          "id": "2662",
-          "name": "Main Thread",
+          "id": "2753",
+          "name": null,
           "current": true,
           "frames": [
             "Shop.Program.Process()  Program.cs:37",
@@ -327,23 +343,35 @@
           ]
         },
         {
-          "id": "2685",
+          "id": "2765",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "2767",
           "name": "worker-1",
           "current": false,
           "frames": [
             "System.Threading.Thread.Sleep()",
-            "Shop.Program.<>c.<Main>b__1_0()  Program.cs:43"
+            "Shop.Program.Main.lambda()  Program.cs:43"
           ]
+        },
+        {
+          "id": "2766",
+          "name": null,
+          "current": false,
+          "frames": []
         }
       ]
     },
     {
       "index": 3,
       "trigger": "breakpoint",
-      "time": "2026-11-25T10:08:08.7187689-05:00",
       "breakpoint": "Program.cs:38",
+      "time": "2026-11-25T10:47:12.4492071-05:00",
       "location": "Program.cs:38",
-      "threadId": "2662",
+      "threadId": "2753",
       "frames": [
         {
           "level": 0,
@@ -423,8 +451,8 @@
           "locals": {
             "bg": {
               "$type": "System.Threading.Thread",
-              "ManagedThreadId": 4,
-              "Name": "worker-1"
+              "Name": "worker-1",
+              "ManagedThreadId": 4
             },
             "c": {
               "$type": "Shop.Customer",
@@ -463,13 +491,14 @@
         }
       ],
       "watches": {
-        "c.Pending.Status": "WaitingForActivation",
-        "c.Upper": "ALICE"
+        "c.Home.City": "Toronto",
+        "c.Scores[\"q2\"]": 20,
+        "c.Upper": "<error: 'Upper' is a computed property; the cordebug engine never runs getters>"
       },
       "threads": [
         {
-          "id": "2662",
-          "name": "Main Thread",
+          "id": "2753",
+          "name": null,
           "current": true,
           "frames": [
             "Shop.Program.Process()  Program.cs:38",
@@ -477,13 +506,25 @@
           ]
         },
         {
-          "id": "2685",
+          "id": "2765",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "2767",
           "name": "worker-1",
           "current": false,
           "frames": [
             "System.Threading.Thread.Sleep()",
-            "Shop.Program.<>c.<Main>b__1_0()  Program.cs:43"
+            "Shop.Program.Main.lambda()  Program.cs:43"
           ]
+        },
+        {
+          "id": "2766",
+          "name": null,
+          "current": false,
+          "frames": []
         }
       ]
     }
