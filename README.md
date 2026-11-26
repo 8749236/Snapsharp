@@ -1,8 +1,8 @@
-# snap v3
+# snap v3.1
 
 断点命中或抛异常时，把调试器"那一刻"看到的东西（调用栈、局部变量、watch、线程）存成给 AI 读的 JSON，之后可以随时查看、对比。相当于给 AI 用的轻量版 "Save Dump As"。
 
-v3 新增了一个**直接基于 `ICorDebug` 的引擎**（默认使用）：不再经过 netcoredbg，**从不在被调试进程里执行任何代码**，速度快几十倍，同时有了 .NET Framework 的入口（在 Windows 上，尚未实测）。
+v3 新增了一个**直接基于 `ICorDebug` 的引擎**（默认使用）：不再经过 netcoredbg，**从不在被调试进程里执行任何代码**，速度快几十倍，同时支持 .NET Framework（已在 Windows 11 + .NET Framework 4.8 的 x64 和 x86 上实测，输出与 Linux/.NET 8 逐字一致）。
 
 ## 用法
 
@@ -27,7 +27,7 @@ $SNAP diff s.json --hit 1 --hit 3    # 两次命中之间哪些值变了
 | 自动属性 | **直接读 backing field**，不执行 getter | 对 getter 做 func eval |
 | 执行被调试代码 | **从不**，所以没有副作用，捕获期间也不会触发 GC | 会执行自动属性 getter 和 watch 表达式 |
 | 速度（示例程序） | 首次 110–170 ms，之后每次 **1–10 ms** | 首次 300–1000 ms，之后每次 15–470 ms |
-| .NET Framework | 有入口（Windows），**尚未实测** | 不支持 |
+| .NET Framework | **支持**（Windows，net48 x64/x86 实测通过） | 不支持 |
 | watch 表达式 | 成员路径：`a.b[0].c`、`map["key"]`。可以访问任意可见性的字段和自动属性；手写 getter 会报错，不执行 | 完整的 C# 表达式，可以执行 getter |
 
 两个引擎在 4 个示例程序上抓到的局部变量**逐字段一致**，唯一的差别是多维数组：cordebug 输出成嵌套形式 `[[1,2,3],[4,5,6]]`，netcoredbg 输出成平铺的 `[1,…,6]`。
@@ -63,10 +63,11 @@ $SNAP diff s.json --hit 1 --hit 3    # 两次命中之间哪些值变了
 
 `.exe` 旁边如果没有 `runtimeconfig.json`，会自动当作 Framework 程序处理（也可以加 `--framework` 强制）。启动路径是 `mscoree!CLRCreateInstance → ICLRMetaHost.GetRuntime("v4.0.30319") → ICLRRuntimeInfo.GetInterface(CLSID_CLRDebuggingLegacy) → ICorDebug.CreateProcess`，后面的断点和读值逻辑跟 .NET 完全共用。
 
-**这部分代码只做到了编译通过，还没有在 Windows 上跑过。** 第一次试的时候要注意：
+**已在 Windows 11 + .NET Framework 4.8 上实测通过（x64 和 x86），没改任何逻辑代码就跑通了。** Sample2/3/5 移植到 net48 以后，每次命中的帧都和 Linux/.NET 8 的输出逐字一致。Windows 上的 .NET 8（配官方 dbgshim 10.0）同样通过。使用时注意：
 - snap 的位数要和目标程序一致：AnyCPU + Prefer32Bit 的老项目实际以 32 位运行，这时需要用 x86 的 dotnet 来跑 snap
 - 只支持 portable PDB：老式 csproj 要加 `<DebugType>portable</DebugType>`。遇到 Windows PDB 时 snap 会给出提示
-- 如果在 `CLRCreateInstance`、`GetRuntime`、`CreateProcess` 这几步报错，错误信息里会带上 HRESULT
+- 报错时错误信息会带上 HRESULT。位数不匹配会给出明确提示：64 位 snap 调 32 位目标返回 `0x80131C30`，32 位 snap 调 64 位目标返回 `0x80070032`
+- AnyCPU + Prefer32Bit 这种组合还没单独测过（x86 目标配 x86 dotnet 已测）
 
 ## 一路上发现的坑
 

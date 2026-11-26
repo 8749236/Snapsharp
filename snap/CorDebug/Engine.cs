@@ -192,7 +192,13 @@ sealed unsafe partial class CorEngine
 
     static void Check(int hr, string what)
     {
-        if (!HR.Ok(hr)) throw new SnapException($"{what} failed: 0x{hr:X8}");
+        if (!HR.Ok(hr))
+        {
+            // CORDBG_E_UNCOMPATIBLE_PLATFORMS (target and debugger bitness differ) / ERROR_NOT_SUPPORTED (same, from a 32-bit debugger)
+            var hint = hr is unchecked((int)0x80131C30) or unchecked((int)0x80070032) && what.Contains("CreateProcess")
+                ? " (is the target's bitness different from snap's? run a 32-bit target with an x86 'dotnet', a 64-bit one with the x64 'dotnet')" : "";
+            throw new SnapException($"{what} failed: 0x{hr:X8}{hint}");
+        }
     }
 
     // ------------------------------------------------------------------ callbacks (called on the debugger's callback thread)
