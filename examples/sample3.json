@@ -1,7 +1,7 @@
 {
   "tool": "snap",
   "formatVersion": 2,
-  "createdAt": "2026-11-25T10:47:13.1381636-05:00",
+  "createdAt": "2026-11-27T18:53:26.5469650-05:00",
   "program": {
     "path": "/path/to/Sample3/bin/Debug/net8.0/Sample3.dll",
     "sha256": "9478bbcee9f8d004e8e6461dcfbcad47794ea06902960c03f591d9074aed976d",
@@ -30,12 +30,13 @@
       "index": 1,
       "trigger": "breakpoint",
       "breakpoint": "Program.cs:37",
-      "time": "2026-11-25T10:47:13.0611995-05:00",
+      "time": "2026-11-27T18:53:26.4891809-05:00",
       "location": "Program.cs:37",
-      "threadId": "2803",
+      "threadId": "1577",
       "frames": [
         {
           "level": 0,
+          "frameId": "f1",
           "function": "Edge.Program.Main()",
           "file": "/path/to/Sample3/Program.cs",
           "line": 37,
@@ -369,7 +370,7 @@
       ],
       "threads": [
         {
-          "id": "2803",
+          "id": "1577",
           "name": null,
           "current": true,
           "frames": [
@@ -377,13 +378,13 @@
           ]
         },
         {
-          "id": "2816",
+          "id": "1590",
           "name": null,
           "current": false,
           "frames": []
         },
         {
-          "id": "2815",
+          "id": "1589",
           "name": null,
           "current": false,
           "frames": []

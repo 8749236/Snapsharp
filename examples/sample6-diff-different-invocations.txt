@@ -1,0 +1,5 @@
+--- #4 breakpoint Program.cs:14 at Program.cs:14
++++ #5 breakpoint Program.cs:14 at Program.cs:14
+(same invocation of Ids.Program.Loop(): frame f5)
+~ Ids.Program.Loop(): i: 0 -> 1
+~ Ids.Program.Loop(): x: 0 -> 10

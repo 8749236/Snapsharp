@@ -1,4 +1,4 @@
-# snap v3.1
+# snap v3.2
 
 断点命中或抛异常时，把调试器"那一刻"看到的东西（调用栈、局部变量、watch、线程）存成给 AI 读的 JSON，之后可以随时查看、对比。相当于给 AI 用的轻量版 "Save Dump As"。
 
@@ -53,6 +53,28 @@ $SNAP diff s.json --hit 1 --hit 3    # 两次命中之间哪些值变了
 - **外部代码**：连续的框架帧折叠成一条 `{"externalCode": 10, "top": "…"}`（类似 IDE 里的 "External Code"）。`--frames N` 按有源码的帧来计数
 - **重复的异常**：同一个异常对象被再次抛出时（rethrow、async 里的 `ExceptionDispatchInfo.Throw`），只记录一次
 
+## 帧身份 `frameId`（cordebug 引擎）
+
+每个有源码的帧都带一个 `frameId`（如 `"f3"`）。**同一次调用在多次命中之间 id 不变，不同的调用 id 不同。**`diff` 会据此告诉你两次命中是不是同一次调用：
+
+```
+(same invocation of Ids.Program.Loop(): frame f1)            ← 循环里命中了好几次
+(different invocations of Ids.Program.Work(): frame f3 vs f4) ← 函数被调用了好几次
+```
+
+实现方式：
+- **普通帧**：用 `(线程, 栈地址)` 识别。栈地址只在帧活着时唯一：函数返回后，下一次从同一个调用点调用，几乎一定拿到同一个地址。所以第一次见到某个帧时，给它挂一个 StepOut stepper，帧返回时会收到通知，就把这个地址作废。
+  - 坑：帧内 catch 到异常时，stepper 会以"到达异常处理程序"为原因提前完成，而 catch 块（funclet）有自己的栈地址。这种情况下改为跟踪 funclet，等回到方法体再重新挂 stepper。
+- **async / 迭代器帧**：await 之后可能换线程、换栈，所以改用**状态机对象**来标识这一次调用，通过弱 GC 句柄（`ICorDebugHeapValue2.CreateHandle`）跟踪。GC 搬动对象时句柄会跟着更新。这就是以后做"对象身份"（VS 的 Make Object ID）要用的机制。
+
+已验证的情况：同一次调用里的循环、同一调用点的多次调用、递归、async 跨 await 换线程、帧被异常展开、帧内自己 catch 之后再返回。
+
+## 同名变量
+
+- **不同函数里的同名变量**本来就不会混：局部变量挂在各自的帧下面（函数名 + 文件:行号 + frameId）
+- **async 方法里平级代码块的同名变量**（都被提升成状态机字段）：读 PDB 的 `StateMachineHoistedLocalScopes`，只显示当前 IL 位置在作用域内的那个（和 VS、netcoredbg 的行为一致）
+- **lambda 遮蔽外层变量**（C# 8 起允许，而且几个 lambda 会共用一个闭包类）：lambda 自己的变量保留原名，闭包里的外层变量加 ` (captured)` 后缀
+
 ## 体积控制
 
 - `--max-string 1000`：字符串截断，末尾加 `…TRUNCATED`
@@ -101,5 +123,5 @@ ICorDebug 引擎的：
 - `snap/CorDebug/Engine.cs`：启动（dbgshim / Framework）、回调、断点绑定、栈、展平编译器生成的代码
 - `snap/CorDebug/Symbols.cs`：portable PDB 和元数据（`System.Reflection.Metadata`）
 - `snap/CorDebug/Reader.cs`：读值并转成 JSON
-- `samples/`：Sample2（自动属性、Task、Lazy、异常）、Sample3（边角类型）、Sample4（async、lambda、类库、未处理异常）、Sample5（struct、ref/out、泛型方法、迭代器、多维数组）
+- `samples/`：Sample2（自动属性、Task、Lazy、异常）、Sample3（边角类型）、Sample4（async、lambda、类库、未处理异常）、Sample5（struct、ref/out、泛型方法、迭代器、多维数组）、Sample6（frameId 的各种情况、async 同名作用域）
 - `examples/`：cordebug 引擎在这几个示例上的快照、`view` 输出和 `diff` 输出

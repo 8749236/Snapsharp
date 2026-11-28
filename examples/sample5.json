@@ -1,7 +1,7 @@
 {
   "tool": "snap",
   "formatVersion": 2,
-  "createdAt": "2026-11-25T10:47:14.2993031-05:00",
+  "createdAt": "2026-11-27T18:53:27.3913771-05:00",
   "program": {
     "path": "/path/to/Sample5/bin/Debug/net8.0/Sample5.dll",
     "sha256": "3f6062257caaa6104e897e1483fe0dbf4cb3d7e09838ca30cb9fb697fc90a870",
@@ -33,12 +33,13 @@
       "index": 1,
       "trigger": "breakpoint",
       "breakpoint": "Program.cs:15",
-      "time": "2026-11-25T10:47:14.1801514-05:00",
+      "time": "2026-11-27T18:53:27.2738415-05:00",
       "location": "Program.cs:15",
-      "threadId": "2888",
+      "threadId": "1659",
       "frames": [
         {
           "level": 0,
+          "frameId": "f1",
           "function": "Edge5.Counter.Bump()",
           "file": "/path/to/Sample5/Program.cs",
           "line": 15,
@@ -54,6 +55,7 @@
         },
         {
           "level": 1,
+          "frameId": "f2",
           "function": "Edge5.Program.Main()",
           "file": "/path/to/Sample5/Program.cs",
           "line": 46
@@ -61,7 +63,13 @@
       ],
       "threads": [
         {
-          "id": "2888",
+          "id": "1672",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1659",
           "name": null,
           "current": true,
           "frames": [
@@ -70,13 +78,7 @@
           ]
         },
         {
-          "id": "2901",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2900",
+          "id": "1671",
           "name": null,
           "current": false,
           "frames": []
@@ -87,12 +89,13 @@
       "index": 2,
       "trigger": "breakpoint",
       "breakpoint": "Program.cs:27",
-      "time": "2026-11-25T10:47:14.2493112-05:00",
+      "time": "2026-11-27T18:53:27.3484138-05:00",
       "location": "Program.cs:27",
-      "threadId": "2888",
+      "threadId": "1659",
       "frames": [
         {
           "level": 0,
+          "frameId": "f3",
           "function": "Edge5.Util.Echo()",
           "file": "/path/to/Sample5/Program.cs",
           "line": 27,
@@ -118,6 +121,7 @@
         },
         {
           "level": 1,
+          "frameId": "f2",
           "function": "Edge5.Program.Main()",
           "file": "/path/to/Sample5/Program.cs",
           "line": 50
@@ -125,7 +129,13 @@
       ],
       "threads": [
         {
-          "id": "2888",
+          "id": "1672",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1659",
           "name": null,
           "current": true,
           "frames": [
@@ -134,13 +144,7 @@
           ]
         },
         {
-          "id": "2901",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2900",
+          "id": "1671",
           "name": null,
           "current": false,
           "frames": []
@@ -151,12 +155,13 @@
       "index": 3,
       "trigger": "breakpoint",
       "breakpoint": "Program.cs:35",
-      "time": "2026-11-25T10:47:14.2553505-05:00",
+      "time": "2026-11-27T18:53:27.3552762-05:00",
       "location": "Program.cs:35",
-      "threadId": "2888",
+      "threadId": "1659",
       "frames": [
         {
           "level": 0,
+          "frameId": "f4",
           "function": "Edge5.Util.Squares() [iterator]",
           "file": "/path/to/Sample5/Program.cs",
           "line": 35,
@@ -168,6 +173,7 @@
         },
         {
           "level": 1,
+          "frameId": "f2",
           "function": "Edge5.Program.Main()",
           "file": "/path/to/Sample5/Program.cs",
           "line": 51
@@ -175,7 +181,13 @@
       ],
       "threads": [
         {
-          "id": "2888",
+          "id": "1672",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1659",
           "name": null,
           "current": true,
           "frames": [
@@ -184,13 +196,7 @@
           ]
         },
         {
-          "id": "2901",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2900",
+          "id": "1671",
           "name": null,
           "current": false,
           "frames": []
@@ -201,12 +207,13 @@
       "index": 4,
       "trigger": "breakpoint",
       "breakpoint": "Program.cs:35",
-      "time": "2026-11-25T10:47:14.2616913-05:00",
+      "time": "2026-11-27T18:53:27.3593566-05:00",
       "location": "Program.cs:35",
-      "threadId": "2888",
+      "threadId": "1659",
       "frames": [
         {
           "level": 0,
+          "frameId": "f4",
           "function": "Edge5.Util.Squares() [iterator]",
           "file": "/path/to/Sample5/Program.cs",
           "line": 35,
@@ -218,6 +225,7 @@
         },
         {
           "level": 1,
+          "frameId": "f2",
           "function": "Edge5.Program.Main()",
           "file": "/path/to/Sample5/Program.cs",
           "line": 51
@@ -225,7 +233,13 @@
       ],
       "threads": [
         {
-          "id": "2888",
+          "id": "1672",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1659",
           "name": null,
           "current": true,
           "frames": [
@@ -234,13 +248,7 @@
           ]
         },
         {
-          "id": "2901",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2900",
+          "id": "1671",
           "name": null,
           "current": false,
           "frames": []

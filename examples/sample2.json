@@ -1,7 +1,7 @@
 {
   "tool": "snap",
   "formatVersion": 2,
-  "createdAt": "2026-11-25T10:47:12.4838561-05:00",
+  "createdAt": "2026-11-27T18:53:26.0827846-05:00",
   "program": {
     "path": "/path/to/Sample2/bin/Debug/net8.0/Sample2.dll",
     "sha256": "f2e98455ad2ee22551dd7af5e97e94460366a83fc79934d6fa38f1cc732c7664",
@@ -34,12 +34,13 @@
       "index": 1,
       "trigger": "breakpoint",
       "breakpoint": "Program.cs:38",
-      "time": "2026-11-25T10:47:12.3759636-05:00",
+      "time": "2026-11-27T18:53:25.9985533-05:00",
       "location": "Program.cs:38",
-      "threadId": "2753",
+      "threadId": "1527",
       "frames": [
         {
           "level": 0,
+          "frameId": "f1",
           "function": "Shop.Program.Process()",
           "file": "/path/to/Sample2/Program.cs",
           "line": 38,
@@ -110,6 +111,7 @@
         },
         {
           "level": 1,
+          "frameId": "f2",
           "function": "Shop.Program.Main()",
           "file": "/path/to/Sample2/Program.cs",
           "line": 48,
@@ -162,22 +164,7 @@
       },
       "threads": [
         {
-          "id": "2753",
-          "name": null,
-          "current": true,
-          "frames": [
-            "Shop.Program.Process()  Program.cs:38",
-            "Shop.Program.Main()  Program.cs:48"
-          ]
-        },
-        {
-          "id": "2765",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2767",
+          "id": "1541",
           "name": "worker-1",
           "current": false,
           "frames": [
@@ -186,7 +173,22 @@
           ]
         },
         {
-          "id": "2766",
+          "id": "1527",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Shop.Program.Process()  Program.cs:38",
+            "Shop.Program.Main()  Program.cs:48"
+          ]
+        },
+        {
+          "id": "1539",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1540",
           "name": null,
           "current": false,
           "frames": []
@@ -201,12 +203,13 @@
         "message": "attempt 2 failed for Alice",
         "stage": "throw"
       },
-      "time": "2026-11-25T10:47:12.4386600-05:00",
+      "time": "2026-11-27T18:53:26.0411332-05:00",
       "location": "Program.cs:37",
-      "threadId": "2753",
+      "threadId": "1527",
       "frames": [
         {
           "level": 0,
+          "frameId": "f3",
           "function": "Shop.Program.Process()",
           "file": "/path/to/Sample2/Program.cs",
           "line": 37,
@@ -282,6 +285,7 @@
         },
         {
           "level": 1,
+          "frameId": "f2",
           "function": "Shop.Program.Main()",
           "file": "/path/to/Sample2/Program.cs",
           "line": 48,
@@ -334,22 +338,7 @@
       },
       "threads": [
         {
-          "id": "2753",
-          "name": null,
-          "current": true,
-          "frames": [
-            "Shop.Program.Process()  Program.cs:37",
-            "Shop.Program.Main()  Program.cs:48"
-          ]
-        },
-        {
-          "id": "2765",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2767",
+          "id": "1541",
           "name": "worker-1",
           "current": false,
           "frames": [
@@ -358,7 +347,22 @@
           ]
         },
         {
-          "id": "2766",
+          "id": "1527",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Shop.Program.Process()  Program.cs:37",
+            "Shop.Program.Main()  Program.cs:48"
+          ]
+        },
+        {
+          "id": "1539",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1540",
           "name": null,
           "current": false,
           "frames": []
@@ -369,12 +373,13 @@
       "index": 3,
       "trigger": "breakpoint",
       "breakpoint": "Program.cs:38",
-      "time": "2026-11-25T10:47:12.4492071-05:00",
+      "time": "2026-11-27T18:53:26.0506013-05:00",
       "location": "Program.cs:38",
-      "threadId": "2753",
+      "threadId": "1527",
       "frames": [
         {
           "level": 0,
+          "frameId": "f4",
           "function": "Shop.Program.Process()",
           "file": "/path/to/Sample2/Program.cs",
           "line": 38,
@@ -445,6 +450,7 @@
         },
         {
           "level": 1,
+          "frameId": "f2",
           "function": "Shop.Program.Main()",
           "file": "/path/to/Sample2/Program.cs",
           "line": 48,
@@ -497,22 +503,7 @@
       },
       "threads": [
         {
-          "id": "2753",
-          "name": null,
-          "current": true,
-          "frames": [
-            "Shop.Program.Process()  Program.cs:38",
-            "Shop.Program.Main()  Program.cs:48"
-          ]
-        },
-        {
-          "id": "2765",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2767",
+          "id": "1541",
           "name": "worker-1",
           "current": false,
           "frames": [
@@ -521,7 +512,22 @@
           ]
         },
         {
-          "id": "2766",
+          "id": "1527",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Shop.Program.Process()  Program.cs:38",
+            "Shop.Program.Main()  Program.cs:48"
+          ]
+        },
+        {
+          "id": "1539",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1540",
           "name": null,
           "current": false,
           "frames": []

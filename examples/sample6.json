@@ -1,0 +1,1138 @@
+{
+  "tool": "snap",
+  "formatVersion": 2,
+  "createdAt": "2026-11-27T18:53:27.8624227-05:00",
+  "program": {
+    "path": "/path/to/Sample6/bin/Debug/net8.0/Sample6.dll",
+    "sha256": "43640b4b10627611a51d8228c1c058913f241ce2f6c1c18c59037b2918c94763",
+    "args": []
+  },
+  "git": null,
+  "settings": {
+    "breakpoints": [
+      "Program.cs:14",
+      "Program.cs:21",
+      "Program.cs:28",
+      "Program.cs:37",
+      "Program.cs:40",
+      "Program.cs:49",
+      "Program.cs:54",
+      "Program.cs:61",
+      "Program.cs:67"
+    ],
+    "onException": null,
+    "watches": [],
+    "engine": "cordebug",
+    "frames": 2,
+    "budget": 2000,
+    "maxString": 1000,
+    "maxChildren": 50,
+    "depth": 6,
+    "noEval": false
+  },
+  "sources": {
+    "/path/to/Sample6/Program.cs": "afb87fb1f5dae26dd60452b8ea9f76c3c22fec7937c1ecf9673a5369cf0ecc2b"
+  },
+  "hits": [
+    {
+      "index": 1,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:67",
+      "time": "2026-11-27T18:53:27.6578713-05:00",
+      "location": "Program.cs:67",
+      "threadId": "1702",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f1",
+          "function": "Ids.Program.Catcher()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 67,
+          "locals": {
+            "k": 0,
+            "r": 0
+          }
+        },
+        {
+          "level": 1,
+          "frameId": "f2",
+          "function": "Ids.Program.Main()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 75,
+          "locals": {
+            "y": 0,
+            "f": null,
+            "k": 0
+          }
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Ids.Program.Catcher()  Program.cs:67",
+            "Ids.Program.Main()  Program.cs:75"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:67",
+      "time": "2026-11-27T18:53:27.7210052-05:00",
+      "location": "Program.cs:67",
+      "threadId": "1702",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f3",
+          "function": "Ids.Program.Catcher()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 67,
+          "locals": {
+            "k": 1,
+            "r": 0
+          }
+        },
+        {
+          "level": 1,
+          "frameId": "f2",
+          "function": "Ids.Program.Main()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 75,
+          "locals": {
+            "y": 0,
+            "f": null,
+            "k": 1
+          }
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Ids.Program.Catcher()  Program.cs:67",
+            "Ids.Program.Main()  Program.cs:75"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:67",
+      "time": "2026-11-27T18:53:27.7278608-05:00",
+      "location": "Program.cs:67",
+      "threadId": "1702",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f4",
+          "function": "Ids.Program.Catcher()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 67,
+          "locals": {
+            "k": 2,
+            "r": 0
+          }
+        },
+        {
+          "level": 1,
+          "frameId": "f2",
+          "function": "Ids.Program.Main()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 75,
+          "locals": {
+            "y": 0,
+            "f": null,
+            "k": 2
+          }
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Ids.Program.Catcher()  Program.cs:67",
+            "Ids.Program.Main()  Program.cs:75"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:14",
+      "time": "2026-11-27T18:53:27.7345529-05:00",
+      "location": "Program.cs:14",
+      "threadId": "1702",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f5",
+          "function": "Ids.Program.Loop()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 14,
+          "locals": {
+            "i": 0,
+            "x": 0
+          }
+        },
+        {
+          "level": 1,
+          "frameId": "f2",
+          "function": "Ids.Program.Main()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 76,
+          "locals": {
+            "y": 0,
+            "f": null
+          }
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Ids.Program.Loop()  Program.cs:14",
+            "Ids.Program.Main()  Program.cs:76"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:14",
+      "time": "2026-11-27T18:53:27.7412801-05:00",
+      "location": "Program.cs:14",
+      "threadId": "1702",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f5",
+          "function": "Ids.Program.Loop()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 14,
+          "locals": {
+            "i": 1,
+            "x": 10
+          }
+        },
+        {
+          "level": 1,
+          "frameId": "f2",
+          "function": "Ids.Program.Main()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 76,
+          "locals": {
+            "y": 0,
+            "f": null
+          }
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Ids.Program.Loop()  Program.cs:14",
+            "Ids.Program.Main()  Program.cs:76"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:14",
+      "time": "2026-11-27T18:53:27.7430952-05:00",
+      "location": "Program.cs:14",
+      "threadId": "1702",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f5",
+          "function": "Ids.Program.Loop()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 14,
+          "locals": {
+            "i": 2,
+            "x": 20
+          }
+        },
+        {
+          "level": 1,
+          "frameId": "f2",
+          "function": "Ids.Program.Main()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 76,
+          "locals": {
+            "y": 0,
+            "f": null
+          }
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Ids.Program.Loop()  Program.cs:14",
+            "Ids.Program.Main()  Program.cs:76"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:21",
+      "time": "2026-11-27T18:53:27.7462529-05:00",
+      "location": "Program.cs:21",
+      "threadId": "1702",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f6",
+          "function": "Ids.Program.Work()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 21,
+          "locals": {
+            "n": 0,
+            "w": 0
+          }
+        },
+        {
+          "level": 1,
+          "frameId": "f2",
+          "function": "Ids.Program.Main()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 77,
+          "locals": {
+            "y": 0,
+            "f": null,
+            "k": 0
+          }
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Ids.Program.Work()  Program.cs:21",
+            "Ids.Program.Main()  Program.cs:77"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:21",
+      "time": "2026-11-27T18:53:27.7491974-05:00",
+      "location": "Program.cs:21",
+      "threadId": "1702",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f7",
+          "function": "Ids.Program.Work()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 21,
+          "locals": {
+            "n": 1,
+            "w": 1
+          }
+        },
+        {
+          "level": 1,
+          "frameId": "f2",
+          "function": "Ids.Program.Main()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 77,
+          "locals": {
+            "y": 0,
+            "f": null,
+            "k": 1
+          }
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Ids.Program.Work()  Program.cs:21",
+            "Ids.Program.Main()  Program.cs:77"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:21",
+      "time": "2026-11-27T18:53:27.7520175-05:00",
+      "location": "Program.cs:21",
+      "threadId": "1702",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f8",
+          "function": "Ids.Program.Work()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 21,
+          "locals": {
+            "n": 2,
+            "w": 2
+          }
+        },
+        {
+          "level": 1,
+          "frameId": "f2",
+          "function": "Ids.Program.Main()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 77,
+          "locals": {
+            "y": 0,
+            "f": null,
+            "k": 2
+          }
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Ids.Program.Work()  Program.cs:21",
+            "Ids.Program.Main()  Program.cs:77"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:28",
+      "time": "2026-11-27T18:53:27.7557387-05:00",
+      "location": "Program.cs:28",
+      "threadId": "1702",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f9",
+          "function": "Ids.Program.Fact()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 28,
+          "locals": {
+            "n": 1
+          }
+        },
+        {
+          "level": 1,
+          "frameId": "f10",
+          "function": "Ids.Program.Fact()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 31,
+          "locals": {
+            "n": 2
+          }
+        },
+        {
+          "level": 2,
+          "frameId": "f11",
+          "function": "Ids.Program.Fact()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 31
+        },
+        {
+          "level": 3,
+          "frameId": "f2",
+          "function": "Ids.Program.Main()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 78
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Ids.Program.Fact()  Program.cs:28",
+            "Ids.Program.Fact()  Program.cs:31",
+            "Ids.Program.Fact()  Program.cs:31",
+            "Ids.Program.Main()  Program.cs:78"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:37",
+      "time": "2026-11-27T18:53:27.7661912-05:00",
+      "location": "Program.cs:37",
+      "threadId": "1702",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f12",
+          "function": "Ids.Program.Hop() [async]",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 37,
+          "locals": {
+            "seed": 1,
+            "a": 1,
+            "b": 0
+          }
+        },
+        {
+          "externalCode": 3,
+          "top": "System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start()"
+        },
+        {
+          "level": 4,
+          "frameId": "f2",
+          "function": "Ids.Program.Main()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 79,
+          "locals": {
+            "y": 0,
+            "f": null
+          }
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Ids.Program.Hop() [async]  Program.cs:37",
+            "System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start()",
+            "System.Runtime.CompilerServices.AsyncTaskMethodBuilder.Start()",
+            "Ids.Program.Hop()",
+            "Ids.Program.Main()  Program.cs:79"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:40",
+      "time": "2026-11-27T18:53:27.7956410-05:00",
+      "location": "Program.cs:40",
+      "threadId": "1718",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f12",
+          "function": "Ids.Program.Hop() [async]",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 40,
+          "locals": {
+            "seed": 1,
+            "a": 1,
+            "b": 2
+          }
+        },
+        {
+          "externalCode": 10,
+          "top": "System.Threading.ExecutionContext.RunInternal()"
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1718",
+          "name": ".NET TP Worker",
+          "current": true,
+          "frames": [
+            "Ids.Program.Hop() [async]  Program.cs:40",
+            "System.Threading.ExecutionContext.RunInternal()",
+            "System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AsyncStateMachineBox.MoveNext()",
+            "System.Threading.Tasks.AwaitTaskContinuation.RunOrScheduleAction()",
+            "System.Threading.Tasks.Task.RunContinuations()",
+            "System.Threading.Tasks.Task.TrySetResult()",
+            "System.Threading.Tasks.Task.DelayPromise.CompleteTimedOut()",
+            "System.Threading.TimerQueueTimer.Fire()"
+          ]
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": false,
+          "frames": [
+            "System.Threading.Monitor.Wait()",
+            "System.Threading.ManualResetEventSlim.Wait()",
+            "System.Threading.Tasks.Task.SpinThenBlockingWait()",
+            "System.Threading.Tasks.Task.InternalWaitCore()",
+            "System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification()",
+            "System.Runtime.CompilerServices.TaskAwaiter.GetResult()",
+            "Ids.Program.Main()  Program.cs:79"
+          ]
+        },
+        {
+          "id": "1720",
+          "name": null,
+          "current": false,
+          "frames": [
+            "System.Threading.Thread.StartCallback()"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1717",
+          "name": ".NET Timer",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.TimerQueue.TimerThread()"
+          ]
+        },
+        {
+          "id": "1719",
+          "name": ".NET TP Gate",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:49",
+      "time": "2026-11-27T18:53:27.8064660-05:00",
+      "location": "Program.cs:49",
+      "threadId": "1718",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f13",
+          "function": "Ids.Program.Scopes() [async]",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 49,
+          "locals": {
+            "x": "first"
+          }
+        },
+        {
+          "externalCode": 4,
+          "top": "System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop()"
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1718",
+          "name": ".NET TP Worker",
+          "current": true,
+          "frames": [
+            "Ids.Program.Scopes() [async]  Program.cs:49",
+            "System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop()",
+            "System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AsyncStateMachineBox.MoveNext()",
+            "System.Threading.ThreadPoolWorkQueue.Dispatch()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
+          ]
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": false,
+          "frames": [
+            "System.Diagnostics.Debugger.NotifyOfCrossThreadDependencySlow()",
+            "System.Threading.Tasks.Task.InternalWaitCore()",
+            "System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification()",
+            "Ids.Program.Main()  Program.cs:80"
+          ]
+        },
+        {
+          "id": "1720",
+          "name": ".NET TP Worker",
+          "current": false,
+          "frames": [
+            "System.Threading.LowLevelSpinWaiter.Wait()",
+            "System.Threading.LowLevelLifoSemaphore.Wait()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1717",
+          "name": ".NET Timer",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.TimerQueue.TimerThread()"
+          ]
+        },
+        {
+          "id": "1719",
+          "name": ".NET TP Gate",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:54",
+      "time": "2026-11-27T18:53:27.8106324-05:00",
+      "location": "Program.cs:54",
+      "threadId": "1718",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f13",
+          "function": "Ids.Program.Scopes() [async]",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 54,
+          "locals": {
+            "x": "second"
+          }
+        },
+        {
+          "externalCode": 4,
+          "top": "System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop()"
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1718",
+          "name": ".NET TP Worker",
+          "current": true,
+          "frames": [
+            "Ids.Program.Scopes() [async]  Program.cs:54",
+            "System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop()",
+            "System.Runtime.CompilerServices.AsyncTaskMethodBuilder.AsyncStateMachineBox.MoveNext()",
+            "System.Threading.ThreadPoolWorkQueue.Dispatch()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
+          ]
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": false,
+          "frames": [
+            "System.Threading.Monitor.Wait()",
+            "System.Threading.ManualResetEventSlim.Wait()",
+            "System.Threading.Tasks.Task.SpinThenBlockingWait()",
+            "System.Threading.Tasks.Task.InternalWaitCore()",
+            "System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification()",
+            "Ids.Program.Main()  Program.cs:80"
+          ]
+        },
+        {
+          "id": "1720",
+          "name": ".NET TP Worker",
+          "current": false,
+          "frames": [
+            "System.Threading.LowLevelSpinWaiter.Wait()",
+            "System.Threading.LowLevelLifoSemaphore.Wait()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1717",
+          "name": ".NET Timer",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.TimerQueue.TimerThread()"
+          ]
+        },
+        {
+          "id": "1719",
+          "name": ".NET TP Gate",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:61",
+      "time": "2026-11-27T18:53:27.8141173-05:00",
+      "location": "Program.cs:61",
+      "threadId": "1702",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f14",
+          "function": "Ids.Program.Thrower()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 61,
+          "locals": {
+            "k": 0,
+            "t": 0
+          }
+        },
+        {
+          "level": 1,
+          "frameId": "f2",
+          "function": "Ids.Program.Main()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 81,
+          "locals": {
+            "y": 0,
+            "f": null,
+            "k": 0
+          }
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1718",
+          "name": ".NET TP Worker",
+          "current": false,
+          "frames": [
+            "System.Threading.LowLevelLifoSemaphore.WaitNative()",
+            "System.Threading.LowLevelLifoSemaphore.WaitForSignal()",
+            "System.Threading.LowLevelLifoSemaphore.Wait()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
+          ]
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Ids.Program.Thrower()  Program.cs:61",
+            "Ids.Program.Main()  Program.cs:81"
+          ]
+        },
+        {
+          "id": "1720",
+          "name": ".NET TP Worker",
+          "current": false,
+          "frames": [
+            "System.Threading.LowLevelLifoSemaphore.WaitNative()",
+            "System.Threading.LowLevelLifoSemaphore.WaitForSignal()",
+            "System.Threading.LowLevelLifoSemaphore.Wait()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1717",
+          "name": ".NET Timer",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.TimerQueue.TimerThread()"
+          ]
+        },
+        {
+          "id": "1719",
+          "name": ".NET TP Gate",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "trigger": "breakpoint",
+      "breakpoint": "Program.cs:61",
+      "time": "2026-11-27T18:53:27.8221559-05:00",
+      "location": "Program.cs:61",
+      "threadId": "1702",
+      "frames": [
+        {
+          "level": 0,
+          "frameId": "f15",
+          "function": "Ids.Program.Thrower()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 61,
+          "locals": {
+            "k": 1,
+            "t": 1
+          }
+        },
+        {
+          "level": 1,
+          "frameId": "f2",
+          "function": "Ids.Program.Main()",
+          "file": "/path/to/Sample6/Program.cs",
+          "line": 81,
+          "locals": {
+            "y": 0,
+            "f": null,
+            "k": 1
+          }
+        }
+      ],
+      "threads": [
+        {
+          "id": "1715",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1718",
+          "name": ".NET TP Worker",
+          "current": false,
+          "frames": [
+            "System.Threading.LowLevelLifoSemaphore.WaitNative()",
+            "System.Threading.LowLevelLifoSemaphore.WaitForSignal()",
+            "System.Threading.LowLevelLifoSemaphore.Wait()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
+          ]
+        },
+        {
+          "id": "1702",
+          "name": null,
+          "current": true,
+          "frames": [
+            "Ids.Program.Thrower()  Program.cs:61",
+            "Ids.Program.Main()  Program.cs:81"
+          ]
+        },
+        {
+          "id": "1720",
+          "name": ".NET TP Worker",
+          "current": false,
+          "frames": [
+            "System.Threading.LowLevelLifoSemaphore.WaitNative()",
+            "System.Threading.LowLevelLifoSemaphore.WaitForSignal()",
+            "System.Threading.LowLevelLifoSemaphore.Wait()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
+          ]
+        },
+        {
+          "id": "1714",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1717",
+          "name": ".NET Timer",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.TimerQueue.TimerThread()"
+          ]
+        },
+        {
+          "id": "1719",
+          "name": ".NET TP Gate",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+          ]
+        }
+      ]
+    }
+  ]
+}

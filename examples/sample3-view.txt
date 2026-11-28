@@ -1,8 +1,8 @@
 program : /path/to/Sample3/bin/Debug/net8.0/Sample3.dll 
-captured: 2026-11-25T10:47:13.1381636-05:00
+captured: 2026-11-27T18:53:26.5469650-05:00
 
-=== #1  breakpoint Program.cs:37  (thread 2803, 2026-11-25T10:47:13.0611995-05:00)
-#0  Edge.Program.Main()  Program.cs:37
+=== #1  breakpoint Program.cs:37  (thread 1577, 2026-11-27T18:53:26.4891809-05:00)
+#0  Edge.Program.Main()  Program.cs:37  [f1]
      shape = {
                "$type": "Edge.Circle",
                "Radius": 2,
@@ -295,6 +295,6 @@ captured: 2026-11-25T10:47:13.1381636-05:00
      nested = {"x":[1,2]}
      boxed = 42
 threads:
-     * 2803 : Edge.Program.Main()  Program.cs:37
-       2816 : (no managed frames)
-       2815 : (no managed frames)
+     * 1577 : Edge.Program.Main()  Program.cs:37
+       1590 : (no managed frames)
+       1589 : (no managed frames)

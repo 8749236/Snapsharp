@@ -1,0 +1,217 @@
+program : /path/to/Sample6/bin/Debug/net8.0/Sample6.dll 
+captured: 2026-11-27T18:53:27.8624227-05:00
+
+=== #1  breakpoint Program.cs:67  (thread 1702, 2026-11-27T18:53:27.6578713-05:00)
+#0  Ids.Program.Catcher()  Program.cs:67  [f1]
+     k = 0
+     r = 0
+#1  Ids.Program.Main()  Program.cs:75  [f2]
+     y = 0
+     f = null
+     k = 0
+threads:
+       1715 : (no managed frames)
+     * 1702 : Ids.Program.Catcher()  Program.cs:67
+       1714 : (no managed frames)
+
+=== #2  breakpoint Program.cs:67  (thread 1702, 2026-11-27T18:53:27.7210052-05:00)
+#0  Ids.Program.Catcher()  Program.cs:67  [f3]
+     k = 1
+     r = 0
+#1  Ids.Program.Main()  Program.cs:75  [f2]
+     y = 0
+     f = null
+     k = 1
+threads:
+       1715 : (no managed frames)
+     * 1702 : Ids.Program.Catcher()  Program.cs:67
+       1714 : (no managed frames)
+
+=== #3  breakpoint Program.cs:67  (thread 1702, 2026-11-27T18:53:27.7278608-05:00)
+#0  Ids.Program.Catcher()  Program.cs:67  [f4]
+     k = 2
+     r = 0
+#1  Ids.Program.Main()  Program.cs:75  [f2]
+     y = 0
+     f = null
+     k = 2
+threads:
+       1715 : (no managed frames)
+     * 1702 : Ids.Program.Catcher()  Program.cs:67
+       1714 : (no managed frames)
+
+=== #4  breakpoint Program.cs:14  (thread 1702, 2026-11-27T18:53:27.7345529-05:00)
+#0  Ids.Program.Loop()  Program.cs:14  [f5]
+     i = 0
+     x = 0
+#1  Ids.Program.Main()  Program.cs:76  [f2]
+     y = 0
+     f = null
+threads:
+       1715 : (no managed frames)
+     * 1702 : Ids.Program.Loop()  Program.cs:14
+       1714 : (no managed frames)
+
+=== #5  breakpoint Program.cs:14  (thread 1702, 2026-11-27T18:53:27.7412801-05:00)
+#0  Ids.Program.Loop()  Program.cs:14  [f5]
+     i = 1
+     x = 10
+#1  Ids.Program.Main()  Program.cs:76  [f2]
+     y = 0
+     f = null
+threads:
+       1715 : (no managed frames)
+     * 1702 : Ids.Program.Loop()  Program.cs:14
+       1714 : (no managed frames)
+
+=== #6  breakpoint Program.cs:14  (thread 1702, 2026-11-27T18:53:27.7430952-05:00)
+#0  Ids.Program.Loop()  Program.cs:14  [f5]
+     i = 2
+     x = 20
+#1  Ids.Program.Main()  Program.cs:76  [f2]
+     y = 0
+     f = null
+threads:
+       1715 : (no managed frames)
+     * 1702 : Ids.Program.Loop()  Program.cs:14
+       1714 : (no managed frames)
+
+=== #7  breakpoint Program.cs:21  (thread 1702, 2026-11-27T18:53:27.7462529-05:00)
+#0  Ids.Program.Work()  Program.cs:21  [f6]
+     n = 0
+     w = 0
+#1  Ids.Program.Main()  Program.cs:77  [f2]
+     y = 0
+     f = null
+     k = 0
+threads:
+       1715 : (no managed frames)
+     * 1702 : Ids.Program.Work()  Program.cs:21
+       1714 : (no managed frames)
+
+=== #8  breakpoint Program.cs:21  (thread 1702, 2026-11-27T18:53:27.7491974-05:00)
+#0  Ids.Program.Work()  Program.cs:21  [f7]
+     n = 1
+     w = 1
+#1  Ids.Program.Main()  Program.cs:77  [f2]
+     y = 0
+     f = null
+     k = 1
+threads:
+       1715 : (no managed frames)
+     * 1702 : Ids.Program.Work()  Program.cs:21
+       1714 : (no managed frames)
+
+=== #9  breakpoint Program.cs:21  (thread 1702, 2026-11-27T18:53:27.7520175-05:00)
+#0  Ids.Program.Work()  Program.cs:21  [f8]
+     n = 2
+     w = 2
+#1  Ids.Program.Main()  Program.cs:77  [f2]
+     y = 0
+     f = null
+     k = 2
+threads:
+       1715 : (no managed frames)
+     * 1702 : Ids.Program.Work()  Program.cs:21
+       1714 : (no managed frames)
+
+=== #10  breakpoint Program.cs:28  (thread 1702, 2026-11-27T18:53:27.7557387-05:00)
+#0  Ids.Program.Fact()  Program.cs:28  [f9]
+     n = 1
+#1  Ids.Program.Fact()  Program.cs:31  [f10]
+     n = 2
+#2  Ids.Program.Fact()  Program.cs:31  [f11]
+#3  Ids.Program.Main()  Program.cs:78  [f2]
+threads:
+       1715 : (no managed frames)
+     * 1702 : Ids.Program.Fact()  Program.cs:28
+       1714 : (no managed frames)
+
+=== #11  breakpoint Program.cs:37  (thread 1702, 2026-11-27T18:53:27.7661912-05:00)
+#0  Ids.Program.Hop() [async]  Program.cs:37  [f12]
+     seed = 1
+     a = 1
+     b = 0
+    [external code: 3 frame(s), top: System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start()]
+#4  Ids.Program.Main()  Program.cs:79  [f2]
+     y = 0
+     f = null
+threads:
+       1715 : (no managed frames)
+     * 1702 : Ids.Program.Hop() [async]  Program.cs:37
+       1714 : (no managed frames)
+
+=== #12  breakpoint Program.cs:40  (thread 1718, 2026-11-27T18:53:27.7956410-05:00)
+#0  Ids.Program.Hop() [async]  Program.cs:40  [f12]
+     seed = 1
+     a = 1
+     b = 2
+    [external code: 10 frame(s), top: System.Threading.ExecutionContext.RunInternal()]
+threads:
+       1715 : (no managed frames)
+     * 1718 .NET TP Worker: Ids.Program.Hop() [async]  Program.cs:40
+       1702 : System.Threading.Monitor.Wait()
+       1720 : System.Threading.Thread.StartCallback()
+       1714 : (no managed frames)
+       1717 .NET Timer: System.Threading.WaitHandle.WaitOneNoCheck()
+       1719 .NET TP Gate: System.Threading.WaitHandle.WaitOneNoCheck()
+
+=== #13  breakpoint Program.cs:49  (thread 1718, 2026-11-27T18:53:27.8064660-05:00)
+#0  Ids.Program.Scopes() [async]  Program.cs:49  [f13]
+     x = "first"
+    [external code: 4 frame(s), top: System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop()]
+threads:
+       1715 : (no managed frames)
+     * 1718 .NET TP Worker: Ids.Program.Scopes() [async]  Program.cs:49
+       1702 : System.Diagnostics.Debugger.NotifyOfCrossThreadDependencySlow()
+       1720 .NET TP Worker: System.Threading.LowLevelSpinWaiter.Wait()
+       1714 : (no managed frames)
+       1717 .NET Timer: System.Threading.WaitHandle.WaitOneNoCheck()
+       1719 .NET TP Gate: System.Threading.WaitHandle.WaitOneNoCheck()
+
+=== #14  breakpoint Program.cs:54  (thread 1718, 2026-11-27T18:53:27.8106324-05:00)
+#0  Ids.Program.Scopes() [async]  Program.cs:54  [f13]
+     x = "second"
+    [external code: 4 frame(s), top: System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop()]
+threads:
+       1715 : (no managed frames)
+     * 1718 .NET TP Worker: Ids.Program.Scopes() [async]  Program.cs:54
+       1702 : System.Threading.Monitor.Wait()
+       1720 .NET TP Worker: System.Threading.LowLevelSpinWaiter.Wait()
+       1714 : (no managed frames)
+       1717 .NET Timer: System.Threading.WaitHandle.WaitOneNoCheck()
+       1719 .NET TP Gate: System.Threading.WaitHandle.WaitOneNoCheck()
+
+=== #15  breakpoint Program.cs:61  (thread 1702, 2026-11-27T18:53:27.8141173-05:00)
+#0  Ids.Program.Thrower()  Program.cs:61  [f14]
+     k = 0
+     t = 0
+#1  Ids.Program.Main()  Program.cs:81  [f2]
+     y = 0
+     f = null
+     k = 0
+threads:
+       1715 : (no managed frames)
+       1718 .NET TP Worker: System.Threading.LowLevelLifoSemaphore.WaitNative()
+     * 1702 : Ids.Program.Thrower()  Program.cs:61
+       1720 .NET TP Worker: System.Threading.LowLevelLifoSemaphore.WaitNative()
+       1714 : (no managed frames)
+       1717 .NET Timer: System.Threading.WaitHandle.WaitOneNoCheck()
+       1719 .NET TP Gate: System.Threading.WaitHandle.WaitOneNoCheck()
+
+=== #16  breakpoint Program.cs:61  (thread 1702, 2026-11-27T18:53:27.8221559-05:00)
+#0  Ids.Program.Thrower()  Program.cs:61  [f15]
+     k = 1
+     t = 1
+#1  Ids.Program.Main()  Program.cs:81  [f2]
+     y = 0
+     f = null
+     k = 1
+threads:
+       1715 : (no managed frames)
+       1718 .NET TP Worker: System.Threading.LowLevelLifoSemaphore.WaitNative()
+     * 1702 : Ids.Program.Thrower()  Program.cs:61
+       1720 .NET TP Worker: System.Threading.LowLevelLifoSemaphore.WaitNative()
+       1714 : (no managed frames)
+       1717 .NET Timer: System.Threading.WaitHandle.WaitOneNoCheck()
+       1719 .NET TP Gate: System.Threading.WaitHandle.WaitOneNoCheck()

@@ -102,7 +102,7 @@ partial interface ICorDebugThread
     [PreserveSig] int GetUserState(out int pState);
     [PreserveSig] int GetCurrentException(out ICorDebugValue ppExceptionObject);
     [PreserveSig] int ClearCurrentException();
-    [PreserveSig] int CreateStepper(out IntPtr ppStepper);
+    [PreserveSig] int CreateStepper(out ICorDebugStepper ppStepper);
     [PreserveSig] int EnumerateChains(out ICorDebugChainEnum ppChains);
     [PreserveSig] int GetActiveChain(out ICorDebugChain ppChain);
     [PreserveSig] int GetActiveFrame(out ICorDebugFrame ppFrame);
@@ -138,7 +138,7 @@ partial interface ICorDebugFrame
     [PreserveSig] int GetStackRange(out ulong pStart, out ulong pEnd);
     [PreserveSig] int GetCaller(out ICorDebugFrame ppFrame);
     [PreserveSig] int GetCallee(out ICorDebugFrame ppFrame);
-    [PreserveSig] int CreateStepper(out IntPtr ppStepper);
+    [PreserveSig] int CreateStepper(out ICorDebugStepper ppStepper);
 }
 
 [GeneratedComInterface, Guid("03E26311-4F76-11d3-88C6-006097945418")]
@@ -295,6 +295,32 @@ partial interface ICorDebugArrayValue : ICorDebugHeapValue
     [PreserveSig] int GetElementAtPosition(uint nPosition, out ICorDebugValue ppValue);
 }
 
+[GeneratedComInterface, Guid("CC7BCAEC-8A68-11d2-983C-0000F808342D")]
+partial interface ICorDebugStepper
+{
+    [PreserveSig] int IsActive(out int pbActive);
+    [PreserveSig] int Deactivate();
+    [PreserveSig] int SetInterceptMask(int mask);
+    [PreserveSig] int SetUnmappedStopMask(int mask);
+    [PreserveSig] int Step(int bStepIn);
+    [PreserveSig] int StepRange(int bStepIn, IntPtr ranges, uint cRangeCount);
+    [PreserveSig] int StepOut();
+    [PreserveSig] int SetRangeIL(int bIL);
+}
+
+[GeneratedComInterface, Guid("E3AC4D6C-9CB7-43e6-96CC-B21540E5083C")]
+partial interface ICorDebugHeapValue2
+{
+    [PreserveSig] int CreateHandle(int type, out ICorDebugHandleValue ppHandle);
+}
+
+[GeneratedComInterface, Guid("029596E8-276B-46a1-9821-732E96BBB00B")]
+partial interface ICorDebugHandleValue : ICorDebugReferenceValue
+{
+    [PreserveSig] int GetHandleType(out int pType);
+    [PreserveSig] int Dispose();
+}
+
 [GeneratedComInterface, Guid("D613F0BB-ACE1-4c19-BD72-E4C08D5DA7F5")]
 partial interface ICorDebugType
 {
@@ -358,7 +384,7 @@ partial interface ICorDebugTypeEnum : ICorDebugEnum
 partial interface ICorDebugManagedCallback
 {
     [PreserveSig] int Breakpoint(ICorDebugAppDomain pAppDomain, ICorDebugThread pThread, ICorDebugBreakpoint pBreakpoint);
-    [PreserveSig] int StepComplete(ICorDebugAppDomain pAppDomain, ICorDebugThread pThread, IntPtr pStepper, int reason);
+    [PreserveSig] int StepComplete(ICorDebugAppDomain pAppDomain, ICorDebugThread pThread, ICorDebugStepper pStepper, int reason);
     [PreserveSig] int Break(ICorDebugAppDomain pAppDomain, ICorDebugThread thread);
     [PreserveSig] int Exception(ICorDebugAppDomain pAppDomain, ICorDebugThread pThread, int unhandled);
     [PreserveSig] int EvalComplete(ICorDebugAppDomain pAppDomain, ICorDebugThread pThread, IntPtr pEval);

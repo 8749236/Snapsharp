@@ -861,7 +861,7 @@ static class ViewCommand
             {
                 if (f?["externalCode"] is JsonNode ext) { Console.WriteLine($"    [external code: {ext} frame(s), top: {f["top"]}]"); continue; }
                 var loc = f?["file"] is null ? "[no source]" : $"{Path.GetFileName(f["file"]!.ToString())}:{f["line"]}";
-                Console.WriteLine($"#{f?["level"]}  {f?["function"]}  {loc}");
+                Console.WriteLine($"#{f?["level"]}  {f?["function"]}  {loc}" + (f?["frameId"] is JsonNode fid ? $"  [{fid}]" : ""));
                 foreach (var (name, value) in f?["locals"]?.AsObject() ?? new JsonObject()) PrintVar(name, value, "     ");
             }
             if (hit["watches"] is JsonObject watches)
@@ -908,6 +908,10 @@ static class DiffCommand
         var b = Load(files.Count == 2 ? files[1] : files[0], hits[1]);
         Console.WriteLine($"--- #{hits[0]} {a.Label}");
         Console.WriteLine($"+++ #{hits[1]} {b.Label}");
+        if (a.TopFrameId != null && b.TopFrameId != null && a.TopFunction == b.TopFunction)
+            Console.WriteLine(a.TopFrameId == b.TopFrameId
+                ? $"(same invocation of {a.TopFunction}: frame {a.TopFrameId})"
+                : $"(different invocations of {a.TopFunction}: frame {a.TopFrameId} vs {b.TopFrameId})");
         int changes = 0;
         foreach (var key in a.Leaves.Keys.Union(b.Leaves.Keys).OrderBy(k => k, StringComparer.Ordinal))
         {
@@ -923,7 +927,7 @@ static class DiffCommand
         return 0;
     }
 
-    record Flat(string Label, Dictionary<string, string> Leaves);
+    record Flat(string Label, Dictionary<string, string> Leaves, string? TopFunction = null, string? TopFrameId = null);
 
     static Flat Load(string file, int index)
     {
@@ -943,7 +947,8 @@ static class DiffCommand
         }
         foreach (var (expr, v) in hit["watches"]?.AsObject() ?? new JsonObject()) Walk(v, $"watch: {expr}", leaves);
         var what = hit["trigger"]?.ToString() == "exception" ? $"exception {hit["exception"]?["type"]}" : $"breakpoint {hit["breakpoint"]}";
-        return new Flat($"{what} at {hit["location"]}", leaves);
+        var top = hit["frames"]?.AsArray().FirstOrDefault(f => f?["function"] != null);
+        return new Flat($"{what} at {hit["location"]}", leaves, top?["function"]?.ToString(), top?["frameId"]?.ToString());
     }
 
     static void Walk(JsonNode? n, string path, Dictionary<string, string> leaves)

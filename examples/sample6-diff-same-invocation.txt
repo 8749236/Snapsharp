@@ -1,0 +1,5 @@
+--- #1 breakpoint Program.cs:67 at Program.cs:67
++++ #2 breakpoint Program.cs:67 at Program.cs:67
+(different invocations of Ids.Program.Catcher(): frame f1 vs f3)
+~ Ids.Program.Catcher(): k: 0 -> 1
+~ Ids.Program.Main(): k: 0 -> 1

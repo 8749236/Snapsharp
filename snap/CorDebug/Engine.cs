@@ -264,6 +264,9 @@ sealed unsafe partial class CorEngine
         });
     }
 
+    readonly FrameIdentity _identity = new();
+    internal void OnStepComplete(ICorDebugThread thread, ICorDebugStepper stepper, int reason) => _identity.OnStepComplete(thread, stepper, reason);
+
     internal void OnExitProcess()
     {
         ExitCode = 0;
@@ -277,7 +280,7 @@ sealed unsafe partial class CorEngine
         JsonObject hit;
         try
         {
-            hit = new Capturer(_o.Settings, _process!).CaptureHit(thread, _captured, head, SourceFiles);
+            hit = new Capturer(_o.Settings, _process!, _identity).CaptureHit(thread, _captured, head, SourceFiles);
         }
         catch (Exception e)
         {
@@ -294,7 +297,7 @@ sealed unsafe partial class CorEngine
 
     // ------------------------------------------------------------------ capture of one stop
 
-    sealed class Capturer(Settings s, ICorDebugProcess process)
+    sealed class Capturer(Settings s, ICorDebugProcess process, FrameIdentity identity)
     {
         public JsonObject CaptureHit(ICorDebugThread thread, int index, JsonObject head, SortedSet<string> sourceFiles)
         {
@@ -326,6 +329,7 @@ sealed unsafe partial class CorEngine
                 var fj = new JsonObject
                 {
                     ["level"] = level,
+                    ["frameId"] = identity.IdOf(f, tid, new ValueReader(s)),
                     ["function"] = f.Function,
                     ["file"] = f.File,
                     ["line"] = f.Line,
@@ -336,7 +340,7 @@ sealed unsafe partial class CorEngine
                     var locals = new JsonObject();
                     if (userFrames == 0 && exception != null) locals["$exception"] = exception;
                     var reader = new ValueReader(s);
-                    foreach (var (name, value) in CorUtil.FlattenGenerated(CorUtil.FrameVariables(f), reader))
+                    foreach (var (name, value) in CorUtil.FlattenGenerated(CorUtil.FrameVariables(f), reader, f))
                         if (!locals.ContainsKey(name)) locals[name] = reader.Capture(value, name, f);
                     fj["locals"] = locals;
                 }
@@ -397,7 +401,7 @@ sealed unsafe partial class CorEngine
         static void Safe(Action a) { try { a(); } catch (Exception e) { Console.Error.WriteLine("snap: callback error: " + e.Message); } }
 
         public int Breakpoint(ICorDebugAppDomain ad, ICorDebugThread t, ICorDebugBreakpoint bp) { Safe(() => engine.OnBreakpoint(t, bp)); return Go(ad); }
-        public int StepComplete(ICorDebugAppDomain ad, ICorDebugThread t, IntPtr s, int r) => Go(ad);
+        public int StepComplete(ICorDebugAppDomain ad, ICorDebugThread t, ICorDebugStepper s, int r) { Safe(() => engine.OnStepComplete(t, s, r)); return Go(ad); }
         public int Break(ICorDebugAppDomain ad, ICorDebugThread t) => Go(ad);
         public int Exception(ICorDebugAppDomain ad, ICorDebugThread t, int unhandled) => Go(ad); // handled via callback2
         public int EvalComplete(ICorDebugAppDomain ad, ICorDebugThread t, IntPtr e) => Go(ad);
@@ -449,6 +453,91 @@ sealed unsafe partial class CorEngine
     }
 }
 
+// "Which invocation is this frame?"  A frameId stays the same across captures while it is the same call.
+//   * ordinary frames: (thread, stack address) is unique only while the frame is alive; after a return the
+//     next call from the same place usually gets the same address. So the first time a frame is seen, a
+//     StepOut stepper is attached to it; when the frame returns the stepper completes and the address is retired.
+//   * async / iterator frames: after an await the continuation may run on another thread and stack, so the
+//     invocation is identified by its state machine object, tracked through a weak GC handle (objects move
+//     during GC; handles follow them). The same mechanism is what "object identity" needs in general.
+sealed class FrameIdentity
+{
+    sealed class Guard
+    {
+        public required ICorDebugStepper Stepper;
+        public required (uint Thread, ulong Stack) Key;
+        public required uint Token;
+        public string? Module;
+        public bool InHandler;   // the stepper sits on a catch/finally funclet of this frame, not on the frame itself
+    }
+
+    readonly Dictionary<(uint Thread, ulong Stack), string> _live = new();
+    readonly List<Guard> _guards = [];
+    readonly List<(ICorDebugHandleValue Handle, string Id)> _stateMachines = [];
+    int _next;
+
+    string NewId() => $"f{++_next}";
+    static bool Debug => Environment.GetEnvironmentVariable("SNAP_DEBUG_IDS") != null;
+
+    public string? IdOf(FrameInfo f, uint thread, ValueReader reader)
+    {
+        try
+        {
+            if (f.Function.EndsWith("[async]") || f.Function.EndsWith("[iterator]")) return StateMachineId(f, reader);
+            if (f.StackStart == 0 || f.ILFrame == null) return null;
+            var key = (thread, f.StackStart);
+            if (_live.TryGetValue(key, out var id)) return id;
+            id = NewId();
+            _live[key] = id;
+            Arm(f, key, inHandler: false);
+            return id;
+        }
+        catch { return null; }
+    }
+
+    bool Arm(FrameInfo f, (uint, ulong) key, bool inHandler)
+    {
+        if (f.ILFrame == null || !HR.Ok(f.ILFrame.CreateStepper(out var stepper)) || stepper == null) return false;
+        stepper.SetUnmappedStopMask(0);   // STOP_NONE
+        stepper.SetInterceptMask(0);      // INTERCEPT_NONE
+        if (!HR.Ok(stepper.StepOut())) return false;
+        _guards.Add(new Guard { Stepper = stepper, Key = key, Token = f.MethodToken, Module = f.Symbols?.Path, InHandler = inHandler });
+        return true;
+    }
+
+    string? StateMachineId(FrameInfo f, ValueReader reader)
+    {
+        if (f.ILFrame == null || !HR.Ok(f.ILFrame.GetArgument(0, out var self)) || self == null) return null;
+        var addr = reader.ObjectAddress(self);
+        if (addr == 0) return null;
+        foreach (var (h, id) in _stateMachines)
+            if (reader.ObjectAddress(h) == addr) return id;
+        var newId = NewId();
+        if (reader.CreateWeakHandle(self) is ICorDebugHandleValue handle) _stateMachines.Add((handle, newId));
+        return newId;
+    }
+
+    // A StepOut stepper completes on return (STEP_RETURN), but also when an exception handler is reached
+    // (STEP_EXCEPTION_HANDLER / _FILTER), including a catch inside the frame itself. Catch blocks run as funclets
+    // with their own stack address, so then: follow the funclet until it returns to the frame body, and re-arm.
+    public void OnStepComplete(ICorDebugThread thread, ICorDebugStepper stepper, int reason)
+    {
+        const int STEP_RETURN = 1;
+        var i = _guards.FindIndex(x => ReferenceEquals(x.Stepper, stepper));
+        if (i < 0) return;
+        var g = _guards[i];
+        _guards.RemoveAt(i);
+        var top = CorUtil.Frames(thread).FirstOrDefault(f => f.ILFrame != null);
+        bool sameMethod = top != null && top.MethodToken == g.Token && top.Symbols?.Path == g.Module;
+        if (Debug) Console.Error.WriteLine($"[ids] step complete reason={reason} inHandler={g.InHandler} key=0x{g.Key.Stack:X} top={top?.Function}@0x{top?.StackStart:X} sameMethod={sameMethod}");
+
+        if (!g.InHandler && reason == STEP_RETURN) { _live.Remove(g.Key); return; }   // plain return: retired
+        if (sameMethod && top!.StackStart == g.Key.Stack) { if (Arm(top, g.Key, inHandler: false)) return; } // back in the body
+        else if (sameMethod) { if (Arm(top!, g.Key, inHandler: true)) return; }       // in this frame's catch funclet
+        _live.Remove(g.Key);                                                           // unwound past this frame
+    }
+}
+
 static class ComWrappersHolder
 {
     public static readonly StrategyBasedComWrappers Instance = new();
@@ -456,7 +545,7 @@ static class ComWrappersHolder
 
 // ------------------------------------------------------------------ helpers shared by engine and reader
 
-sealed record FrameInfo(ICorDebugILFrame? ILFrame, ModuleSymbols? Symbols, uint MethodToken, uint ILOffset, string Function, string? File, int? Line);
+sealed record FrameInfo(ICorDebugILFrame? ILFrame, ModuleSymbols? Symbols, uint MethodToken, uint ILOffset, string Function, string? File, int? Line, ulong StackStart = 0);
 
 static unsafe class CorUtil
 {
@@ -489,7 +578,8 @@ static unsafe class CorUtil
                 string function = "?";
                 try { if (syms != null) function = syms.Method(token).Name; } catch { }
                 var src = syms?.SourceAt(token, ip);
-                list.Add(new FrameInfo(il, syms, token, ip, function, src?.File, src?.Line));
+                frame.GetStackRange(out var stackStart, out _);
+                list.Add(new FrameInfo(il, syms, token, ip, function, src?.File, src?.Line, stackStart));
             }
         }
         return list;
@@ -500,21 +590,47 @@ static unsafe class CorUtil
     //     parameters under their own names and the real `this` as <>4__this
     //   lambdas: captured variables live on a display class (`this` inside the lambda, CS$<>8__locals0 outside)
     // Replace such containers with their meaningful fields, as the IDEs do.
-    public static List<(string Name, ICorDebugValue Value)> FlattenGenerated(List<(string Name, ICorDebugValue Value)> vars, ValueReader reader)
+    //   * a hoisted local is shown only while the current IL offset is inside its scope (PDB
+    //     StateMachineHoistedLocalScopes), so two `x` from sibling blocks of an async method don't collide
+    //   * if names still collide, the frame's own variable keeps the name and captured ones get " (captured)"
+    public static List<(string Name, ICorDebugValue Value)> FlattenGenerated(List<(string Name, ICorDebugValue Value)> vars, ValueReader reader, FrameInfo? frame = null)
     {
+        var raw = new List<(string Name, ICorDebugValue Value, bool Captured)>();
+        Flatten(vars, reader, frame, raw, captured: false, top: true);
         var result = new List<(string, ICorDebugValue)>();
+        var taken = new HashSet<string>(raw.Where(r => !r.Captured).Select(r => r.Name));
+        var used = new HashSet<string>();
+        foreach (var (name, value, captured) in raw)
+        {
+            var final = name;
+            if (captured && taken.Contains(name)) final = name + " (captured)";
+            for (int n = 2; used.Contains(final); n++) final = $"{name} ({n})";
+            used.Add(final);
+            result.Add((final, value));
+        }
+        return result;
+    }
+
+    static void Flatten(List<(string Name, ICorDebugValue Value)> vars, ValueReader reader, FrameInfo? frame,
+        List<(string, ICorDebugValue, bool)> output, bool captured, bool top)
+    {
         foreach (var (name, value) in vars)
         {
             var typeName = reader.TypeFullName(value) ?? "";
             bool generatedThis = name == "this" && typeName.Contains('<');
             bool closureLocal = name.StartsWith("CS$<>8__locals");
-            if (!generatedThis && !closureLocal) { result.Add((name, value)); continue; }
+            if (!generatedThis && !closureLocal) { output.Add((name, value, captured)); continue; }
+
+            bool stateMachine = generatedThis && typeName.Contains(">d__");
+            bool fieldsAreCaptured = captured || closureLocal || (generatedThis && !stateMachine); // display class = captured variables
+            var scopes = top && stateMachine && frame?.Symbols != null ? frame.Symbols.HoistedScopes(frame.MethodToken) : null;
+
             foreach (var (field, fv) in reader.GeneratedFields(value))
             {
                 if (field.StartsWith("<>8__") || field.StartsWith("CS$<>8__locals"))
                 {
-                    // a closure display class hoisted into the state machine: its fields are locals too
-                    result.AddRange(FlattenGenerated([("CS$<>8__locals", fv)], reader));
+                    // a closure display class hoisted into the state machine: its fields are captured variables
+                    Flatten([("CS$<>8__locals", fv)], reader, frame, output, captured: true, top: false);
                     continue;
                 }
                 string? local = field switch
@@ -526,17 +642,21 @@ static unsafe class CorUtil
                     _ => field,                                                   // parameter / captured variable
                 };
                 if (local == null) continue;
+                if (scopes != null && field.StartsWith('<') && field.Contains(">5__")
+                    && int.TryParse(field[(field.IndexOf(">5__") + 4)..], out var slot) && slot >= 1 && slot <= scopes.Count)
+                {
+                    var (st, len) = scopes[slot - 1];
+                    if (len > 0 && (frame!.ILOffset < st || frame.ILOffset >= st + len)) continue; // out of scope here
+                }
                 if (local == "this" && reader.TypeFullName(fv)?.Contains('<') == true)
                 {
                     // nested: a lambda inside a lambda, or an async lambda: keep flattening
-                    result.AddRange(FlattenGenerated([("this", fv)], reader));
+                    Flatten([("this", fv)], reader, frame, output, fieldsAreCaptured, top: false);
                     continue;
                 }
-                result.Add((local, fv));
+                output.Add((local, fv, fieldsAreCaptured && local != "this"));
             }
-            if (closureLocal) continue;
         }
-        return result;
     }
 
     // Arguments first (as the IDEs show them), then named locals in slot order.

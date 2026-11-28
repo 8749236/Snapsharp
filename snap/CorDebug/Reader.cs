@@ -115,6 +115,13 @@ sealed unsafe class ValueReader(Settings s)
 
     public string? TypeFullName(ICorDebugValue v) => DescOf(Resolve(v).Type)?.Desc.FullName;
 
+    public ICorDebugHandleValue? CreateWeakHandle(ICorDebugValue v)
+    {
+        const int HANDLE_WEAK_TRACK_RESURRECTION = 2;
+        var r = Resolve(v);
+        return r.Value is ICorDebugHeapValue2 h && HR.Ok(h.CreateHandle(HANDLE_WEAK_TRACK_RESURRECTION, out var handle)) ? handle : null;
+    }
+
     public ulong ObjectAddress(ICorDebugValue v)
     {
         var r = Resolve(v);

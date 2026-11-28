@@ -1,7 +1,7 @@
 {
   "tool": "snap",
   "formatVersion": 2,
-  "createdAt": "2026-11-25T10:47:13.7790923-05:00",
+  "createdAt": "2026-11-27T18:53:26.9950708-05:00",
   "program": {
     "path": "/path/to/Sample4/bin/Debug/net8.0/Sample4.dll",
     "sha256": "42f50a5b5231b3bdffd503fe7553bd963731f9e8a5a24fee3913b38eb95aeba9",
@@ -32,12 +32,13 @@
       "index": 1,
       "trigger": "breakpoint",
       "breakpoint": "Program.cs:17",
-      "time": "2026-11-25T10:47:13.6030591-05:00",
+      "time": "2026-11-27T18:53:26.8538546-05:00",
       "location": "Program.cs:17",
-      "threadId": "2860",
+      "threadId": "1631",
       "frames": [
         {
           "level": 0,
+          "frameId": "f1",
           "function": "Async.Service.LoadAsync() [async]",
           "file": "/path/to/Sample4/Program.cs",
           "line": 17,
@@ -60,28 +61,18 @@
       ],
       "threads": [
         {
-          "id": "2862",
-          "name": ".NET TP Gate",
+          "id": "1633",
+          "name": ".NET TP Worker",
           "current": false,
           "frames": [
-            "System.Threading.WaitHandle.WaitOneNoCheck()",
-            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+            "System.Threading.LowLevelLifoSemaphore.WaitNative()",
+            "System.Threading.LowLevelLifoSemaphore.WaitForSignal()",
+            "System.Threading.LowLevelLifoSemaphore.Wait()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
           ]
         },
         {
-          "id": "2857",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2858",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2860",
+          "id": "1631",
           "name": ".NET TP Worker",
           "current": true,
           "frames": [
@@ -96,7 +87,13 @@
           ]
         },
         {
-          "id": "2859",
+          "id": "1629",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1630",
           "name": ".NET Timer",
           "current": false,
           "frames": [
@@ -105,7 +102,22 @@
           ]
         },
         {
-          "id": "2845",
+          "id": "1628",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1632",
+          "name": ".NET TP Gate",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+          ]
+        },
+        {
+          "id": "1616",
           "name": null,
           "current": false,
           "frames": [
@@ -116,16 +128,6 @@
             "System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification()",
             "Async.Program.Main() [entry]"
           ]
-        },
-        {
-          "id": "2861",
-          "name": ".NET TP Worker",
-          "current": false,
-          "frames": [
-            "System.Threading.LowLevelSpinWaiter.Wait()",
-            "System.Threading.LowLevelLifoSemaphore.Wait()",
-            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
-          ]
         }
       ]
     },
@@ -133,12 +135,13 @@
       "index": 2,
       "trigger": "breakpoint",
       "breakpoint": "Program.cs:32",
-      "time": "2026-11-25T10:47:13.6775145-05:00",
+      "time": "2026-11-27T18:53:26.9076029-05:00",
       "location": "Program.cs:32",
-      "threadId": "2860",
+      "threadId": "1631",
       "frames": [
         {
           "level": 0,
+          "frameId": "f2",
           "function": "Async.Program.Main.lambda()",
           "file": "/path/to/Sample4/Program.cs",
           "line": 32,
@@ -155,6 +158,7 @@
         },
         {
           "level": 3,
+          "frameId": "f3",
           "function": "Async.Program.Main() [async]",
           "file": "/path/to/Sample4/Program.cs",
           "line": 29,
@@ -175,6 +179,7 @@
         },
         {
           "level": 11,
+          "frameId": "f1",
           "function": "Async.Service.LoadAsync() [async]",
           "file": "/path/to/Sample4/Program.cs",
           "line": 19,
@@ -197,28 +202,18 @@
       ],
       "threads": [
         {
-          "id": "2862",
-          "name": ".NET TP Gate",
+          "id": "1633",
+          "name": ".NET TP Worker",
           "current": false,
           "frames": [
-            "System.Threading.WaitHandle.WaitOneNoCheck()",
-            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+            "System.Threading.LowLevelLifoSemaphore.WaitNative()",
+            "System.Threading.LowLevelLifoSemaphore.WaitForSignal()",
+            "System.Threading.LowLevelLifoSemaphore.Wait()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
           ]
         },
         {
-          "id": "2857",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2858",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2860",
+          "id": "1631",
           "name": ".NET TP Worker",
           "current": true,
           "frames": [
@@ -233,7 +228,13 @@
           ]
         },
         {
-          "id": "2859",
+          "id": "1629",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1630",
           "name": ".NET Timer",
           "current": false,
           "frames": [
@@ -242,7 +243,22 @@
           ]
         },
         {
-          "id": "2845",
+          "id": "1628",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1632",
+          "name": ".NET TP Gate",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+          ]
+        },
+        {
+          "id": "1616",
           "name": null,
           "current": false,
           "frames": [
@@ -253,16 +269,6 @@
             "System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification()",
             "Async.Program.Main() [entry]"
           ]
-        },
-        {
-          "id": "2861",
-          "name": ".NET TP Worker",
-          "current": false,
-          "frames": [
-            "System.Threading.LowLevelSpinWaiter.Wait()",
-            "System.Threading.LowLevelLifoSemaphore.Wait()",
-            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
-          ]
         }
       ]
     },
@@ -270,12 +276,13 @@
       "index": 3,
       "trigger": "breakpoint",
       "breakpoint": "Program.cs:32",
-      "time": "2026-11-25T10:47:13.6853036-05:00",
+      "time": "2026-11-27T18:53:26.9179152-05:00",
       "location": "Program.cs:32",
-      "threadId": "2860",
+      "threadId": "1631",
       "frames": [
         {
           "level": 0,
+          "frameId": "f4",
           "function": "Async.Program.Main.lambda()",
           "file": "/path/to/Sample4/Program.cs",
           "line": 32,
@@ -292,6 +299,7 @@
         },
         {
           "level": 3,
+          "frameId": "f3",
           "function": "Async.Program.Main() [async]",
           "file": "/path/to/Sample4/Program.cs",
           "line": 29,
@@ -312,6 +320,7 @@
         },
         {
           "level": 11,
+          "frameId": "f1",
           "function": "Async.Service.LoadAsync() [async]",
           "file": "/path/to/Sample4/Program.cs",
           "line": 19,
@@ -334,28 +343,18 @@
       ],
       "threads": [
         {
-          "id": "2862",
-          "name": ".NET TP Gate",
+          "id": "1633",
+          "name": ".NET TP Worker",
           "current": false,
           "frames": [
-            "System.Threading.WaitHandle.WaitOneNoCheck()",
-            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+            "System.Threading.LowLevelLifoSemaphore.WaitNative()",
+            "System.Threading.LowLevelLifoSemaphore.WaitForSignal()",
+            "System.Threading.LowLevelLifoSemaphore.Wait()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
           ]
         },
         {
-          "id": "2857",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2858",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2860",
+          "id": "1631",
           "name": ".NET TP Worker",
           "current": true,
           "frames": [
@@ -370,7 +369,13 @@
           ]
         },
         {
-          "id": "2859",
+          "id": "1629",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1630",
           "name": ".NET Timer",
           "current": false,
           "frames": [
@@ -379,7 +384,22 @@
           ]
         },
         {
-          "id": "2845",
+          "id": "1628",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1632",
+          "name": ".NET TP Gate",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+          ]
+        },
+        {
+          "id": "1616",
           "name": null,
           "current": false,
           "frames": [
@@ -390,16 +410,6 @@
             "System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification()",
             "Async.Program.Main() [entry]"
           ]
-        },
-        {
-          "id": "2861",
-          "name": ".NET TP Worker",
-          "current": false,
-          "frames": [
-            "System.Threading.LowLevelSpinWaiter.Wait()",
-            "System.Threading.LowLevelLifoSemaphore.Wait()",
-            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
-          ]
         }
       ]
     },
@@ -407,12 +417,13 @@
       "index": 4,
       "trigger": "breakpoint",
       "breakpoint": "Program.cs:32",
-      "time": "2026-11-25T10:47:13.6924339-05:00",
+      "time": "2026-11-27T18:53:26.9251904-05:00",
       "location": "Program.cs:32",
-      "threadId": "2860",
+      "threadId": "1631",
       "frames": [
         {
           "level": 0,
+          "frameId": "f5",
           "function": "Async.Program.Main.lambda()",
           "file": "/path/to/Sample4/Program.cs",
           "line": 32,
@@ -429,6 +440,7 @@
         },
         {
           "level": 3,
+          "frameId": "f3",
           "function": "Async.Program.Main() [async]",
           "file": "/path/to/Sample4/Program.cs",
           "line": 29,
@@ -449,6 +461,7 @@
         },
         {
           "level": 11,
+          "frameId": "f1",
           "function": "Async.Service.LoadAsync() [async]",
           "file": "/path/to/Sample4/Program.cs",
           "line": 19,
@@ -471,28 +484,18 @@
       ],
       "threads": [
         {
-          "id": "2862",
-          "name": ".NET TP Gate",
+          "id": "1633",
+          "name": ".NET TP Worker",
           "current": false,
           "frames": [
-            "System.Threading.WaitHandle.WaitOneNoCheck()",
-            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+            "System.Threading.LowLevelLifoSemaphore.WaitNative()",
+            "System.Threading.LowLevelLifoSemaphore.WaitForSignal()",
+            "System.Threading.LowLevelLifoSemaphore.Wait()",
+            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
           ]
         },
         {
-          "id": "2857",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2858",
-          "name": null,
-          "current": false,
-          "frames": []
-        },
-        {
-          "id": "2860",
+          "id": "1631",
           "name": ".NET TP Worker",
           "current": true,
           "frames": [
@@ -507,7 +510,13 @@
           ]
         },
         {
-          "id": "2859",
+          "id": "1629",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1630",
           "name": ".NET Timer",
           "current": false,
           "frames": [
@@ -516,7 +525,22 @@
           ]
         },
         {
-          "id": "2845",
+          "id": "1628",
+          "name": null,
+          "current": false,
+          "frames": []
+        },
+        {
+          "id": "1632",
+          "name": ".NET TP Gate",
+          "current": false,
+          "frames": [
+            "System.Threading.WaitHandle.WaitOneNoCheck()",
+            "System.Threading.PortableThreadPool.GateThread.GateThreadStart()"
+          ]
+        },
+        {
+          "id": "1616",
           "name": null,
           "current": false,
           "frames": [
@@ -526,16 +550,6 @@
             "System.Threading.Tasks.Task.InternalWaitCore()",
             "System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification()",
             "Async.Program.Main() [entry]"
-          ]
-        },
-        {
-          "id": "2861",
-          "name": ".NET TP Worker",
-          "current": false,
-          "frames": [
-            "System.Threading.LowLevelSpinWaiter.Wait()",
-            "System.Threading.LowLevelLifoSemaphore.Wait()",
-            "System.Threading.PortableThreadPool.WorkerThread.WorkerThreadStart()"
           ]
         }
       ]

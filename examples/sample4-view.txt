@@ -1,8 +1,8 @@
 program : /path/to/Sample4/bin/Debug/net8.0/Sample4.dll 
-captured: 2026-11-25T10:47:13.7790923-05:00
+captured: 2026-11-27T18:53:26.9950708-05:00
 
-=== #1  breakpoint Program.cs:17  (thread 2860, 2026-11-25T10:47:13.6030591-05:00)
-#0  Async.Service.LoadAsync() [async]  Program.cs:17
+=== #1  breakpoint Program.cs:17  (thread 1631, 2026-11-27T18:53:26.8538546-05:00)
+#0  Async.Service.LoadAsync() [async]  Program.cs:17  [f1]
      id = 4
      user = "alice"
      this = {"$type":"Async.Service","Name":"svc"}
@@ -11,29 +11,29 @@ captured: 2026-11-25T10:47:13.7790923-05:00
      label = "svc:45"
     [external code: 10 frame(s), top: System.Threading.ExecutionContext.RunInternal()]
 threads:
-       2862 .NET TP Gate: System.Threading.WaitHandle.WaitOneNoCheck()
-       2857 : (no managed frames)
-       2858 : (no managed frames)
-     * 2860 .NET TP Worker: Async.Service.LoadAsync() [async]  Program.cs:17
-       2859 .NET Timer: System.Threading.WaitHandle.WaitOneNoCheck()
-       2845 : System.Threading.Monitor.Wait()
-       2861 .NET TP Worker: System.Threading.LowLevelSpinWaiter.Wait()
+       1633 .NET TP Worker: System.Threading.LowLevelLifoSemaphore.WaitNative()
+     * 1631 .NET TP Worker: Async.Service.LoadAsync() [async]  Program.cs:17
+       1629 : (no managed frames)
+       1630 .NET Timer: System.Threading.WaitHandle.WaitOneNoCheck()
+       1628 : (no managed frames)
+       1632 .NET TP Gate: System.Threading.WaitHandle.WaitOneNoCheck()
+       1616 : System.Threading.Monitor.Wait()
 
-=== #2  breakpoint Program.cs:32  (thread 2860, 2026-11-25T10:47:13.6775145-05:00)
-#0  Async.Program.Main.lambda()  Program.cs:32
+=== #2  breakpoint Program.cs:32  (thread 1631, 2026-11-27T18:53:26.9076029-05:00)
+#0  Async.Program.Main.lambda()  Program.cs:32  [f2]
      threshold = 3
      r = 45
      x = 1
      doubled = 2
     [external code: 2 frame(s), top: System.Linq.Enumerable.WhereArrayIterator.ToList()]
-#3  Async.Program.Main() [async]  Program.cs:29
+#3  Async.Program.Main() [async]  Program.cs:29  [f3]
      threshold = 3
      r = 45
      svc = {"$type":"Async.Service","Name":"svc"}
      picked = null
      total = 0
     [external code: 7 frame(s), top: System.Threading.ExecutionContext.RunInternal()]
-#11  Async.Service.LoadAsync() [async]  Program.cs:19
+#11  Async.Service.LoadAsync() [async]  Program.cs:19  [f1]
      id = 4
      user = "alice"
      this = {"$type":"Async.Service","Name":"svc"}
@@ -42,29 +42,29 @@ threads:
      label = null
     [external code: 10 frame(s), top: System.Threading.ExecutionContext.RunInternal()]
 threads:
-       2862 .NET TP Gate: System.Threading.WaitHandle.WaitOneNoCheck()
-       2857 : (no managed frames)
-       2858 : (no managed frames)
-     * 2860 .NET TP Worker: Async.Program.Main.lambda()  Program.cs:32
-       2859 .NET Timer: System.Threading.WaitHandle.WaitOneNoCheck()
-       2845 : System.Threading.Monitor.Wait()
-       2861 .NET TP Worker: System.Threading.LowLevelSpinWaiter.Wait()
+       1633 .NET TP Worker: System.Threading.LowLevelLifoSemaphore.WaitNative()
+     * 1631 .NET TP Worker: Async.Program.Main.lambda()  Program.cs:32
+       1629 : (no managed frames)
+       1630 .NET Timer: System.Threading.WaitHandle.WaitOneNoCheck()
+       1628 : (no managed frames)
+       1632 .NET TP Gate: System.Threading.WaitHandle.WaitOneNoCheck()
+       1616 : System.Threading.Monitor.Wait()
 
-=== #3  breakpoint Program.cs:32  (thread 2860, 2026-11-25T10:47:13.6853036-05:00)
-#0  Async.Program.Main.lambda()  Program.cs:32
+=== #3  breakpoint Program.cs:32  (thread 1631, 2026-11-27T18:53:26.9179152-05:00)
+#0  Async.Program.Main.lambda()  Program.cs:32  [f4]
      threshold = 3
      r = 45
      x = 5
      doubled = 10
     [external code: 2 frame(s), top: System.Linq.Enumerable.WhereArrayIterator.ToList()]
-#3  Async.Program.Main() [async]  Program.cs:29
+#3  Async.Program.Main() [async]  Program.cs:29  [f3]
      threshold = 3
      r = 45
      svc = {"$type":"Async.Service","Name":"svc"}
      picked = null
      total = 0
     [external code: 7 frame(s), top: System.Threading.ExecutionContext.RunInternal()]
-#11  Async.Service.LoadAsync() [async]  Program.cs:19
+#11  Async.Service.LoadAsync() [async]  Program.cs:19  [f1]
      id = 4
      user = "alice"
      this = {"$type":"Async.Service","Name":"svc"}
@@ -73,29 +73,29 @@ threads:
      label = null
     [external code: 10 frame(s), top: System.Threading.ExecutionContext.RunInternal()]
 threads:
-       2862 .NET TP Gate: System.Threading.WaitHandle.WaitOneNoCheck()
-       2857 : (no managed frames)
-       2858 : (no managed frames)
-     * 2860 .NET TP Worker: Async.Program.Main.lambda()  Program.cs:32
-       2859 .NET Timer: System.Threading.WaitHandle.WaitOneNoCheck()
-       2845 : System.Threading.Monitor.Wait()
-       2861 .NET TP Worker: System.Threading.LowLevelSpinWaiter.Wait()
+       1633 .NET TP Worker: System.Threading.LowLevelLifoSemaphore.WaitNative()
+     * 1631 .NET TP Worker: Async.Program.Main.lambda()  Program.cs:32
+       1629 : (no managed frames)
+       1630 .NET Timer: System.Threading.WaitHandle.WaitOneNoCheck()
+       1628 : (no managed frames)
+       1632 .NET TP Gate: System.Threading.WaitHandle.WaitOneNoCheck()
+       1616 : System.Threading.Monitor.Wait()
 
-=== #4  breakpoint Program.cs:32  (thread 2860, 2026-11-25T10:47:13.6924339-05:00)
-#0  Async.Program.Main.lambda()  Program.cs:32
+=== #4  breakpoint Program.cs:32  (thread 1631, 2026-11-27T18:53:26.9251904-05:00)
+#0  Async.Program.Main.lambda()  Program.cs:32  [f5]
      threshold = 3
      r = 45
      x = 2
      doubled = 4
     [external code: 2 frame(s), top: System.Linq.Enumerable.WhereArrayIterator.ToList()]
-#3  Async.Program.Main() [async]  Program.cs:29
+#3  Async.Program.Main() [async]  Program.cs:29  [f3]
      threshold = 3
      r = 45
      svc = {"$type":"Async.Service","Name":"svc"}
      picked = null
      total = 0
     [external code: 7 frame(s), top: System.Threading.ExecutionContext.RunInternal()]
-#11  Async.Service.LoadAsync() [async]  Program.cs:19
+#11  Async.Service.LoadAsync() [async]  Program.cs:19  [f1]
      id = 4
      user = "alice"
      this = {"$type":"Async.Service","Name":"svc"}
@@ -104,10 +104,10 @@ threads:
      label = null
     [external code: 10 frame(s), top: System.Threading.ExecutionContext.RunInternal()]
 threads:
-       2862 .NET TP Gate: System.Threading.WaitHandle.WaitOneNoCheck()
-       2857 : (no managed frames)
-       2858 : (no managed frames)
-     * 2860 .NET TP Worker: Async.Program.Main.lambda()  Program.cs:32
-       2859 .NET Timer: System.Threading.WaitHandle.WaitOneNoCheck()
-       2845 : System.Threading.Monitor.Wait()
-       2861 .NET TP Worker: System.Threading.LowLevelSpinWaiter.Wait()
+       1633 .NET TP Worker: System.Threading.LowLevelLifoSemaphore.WaitNative()
+     * 1631 .NET TP Worker: Async.Program.Main.lambda()  Program.cs:32
+       1629 : (no managed frames)
+       1630 .NET Timer: System.Threading.WaitHandle.WaitOneNoCheck()
+       1628 : (no managed frames)
+       1632 .NET TP Gate: System.Threading.WaitHandle.WaitOneNoCheck()
+       1616 : System.Threading.Monitor.Wait()

@@ -147,6 +147,24 @@ sealed class ModuleSymbols : IDisposable
         return names;
     }
 
+    static readonly Guid StateMachineHoistedLocalScopesKind = new("6DA9A61E-F8C7-4874-BE62-68BC5630DF71");
+
+    // For an async/iterator MoveNext: IL range in which each hoisted local (field <x>5__N, index N-1) is in scope.
+    public List<(uint Start, uint Length)> HoistedScopes(uint moveNextToken)
+    {
+        var list = new List<(uint, uint)>();
+        if (Pdb == null) return list;
+        var mh = MetadataTokens.MethodDefinitionHandle((int)(moveNextToken & 0x00FFFFFF));
+        foreach (var ch in Pdb.GetCustomDebugInformation(mh))
+        {
+            var cdi = Pdb.GetCustomDebugInformation(ch);
+            if (Pdb.GetGuid(cdi.Kind) != StateMachineHoistedLocalScopesKind) continue;
+            var r = Pdb.GetBlobReader(cdi.Value);
+            while (r.RemainingBytes >= 8) list.Add((r.ReadUInt32(), r.ReadUInt32()));
+        }
+        return list;
+    }
+
     // ---- metadata ----
 
     public (string Name, bool IsStatic, List<string> Params) Method(uint token)
@@ -190,7 +208,23 @@ sealed class ModuleSymbols : IDisposable
     //   Ns.Program.<Main>()  (async Main entry stub)      -> Ns.Program.Main() [entry]
     static string Pretty(string type, string method, bool iterator = false)
     {
-        string? Inner(string n) => n.StartsWith('<') && n.IndexOf('>') > 1 ? n[1..n.IndexOf('>')] : null;
+        // "<LoadAsync>d__3" -> "LoadAsync";  "<<Main>$>b__0_0" -> "Main" (top-level statements' Main is "<Main>$")
+        static string? Inner(string n)
+        {
+            if (!n.StartsWith('<')) return null;
+            int depth = 0;
+            for (int i = 0; i < n.Length; i++)
+            {
+                if (n[i] == '<') depth++;
+                else if (n[i] == '>' && --depth == 0)
+                {
+                    var inner = n[1..i];
+                    if (inner.StartsWith('<') && inner.EndsWith(">$")) inner = inner[1..^2];
+                    return inner.Length > 0 ? inner : null;
+                }
+            }
+            return null;
+        }
         var lastDot = type.LastIndexOf('.');
         var outer = lastDot > 0 ? type[..lastDot] : "";
         var last = lastDot > 0 ? type[(lastDot + 1)..] : type;

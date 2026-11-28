@@ -1,46 +1,46 @@
 program : /path/to/Sample5/bin/Debug/net8.0/Sample5.dll 
-captured: 2026-11-25T10:47:14.2993031-05:00
+captured: 2026-11-27T18:53:27.3913771-05:00
 
-=== #1  breakpoint Program.cs:15  (thread 2888, 2026-11-25T10:47:14.1801514-05:00)
-#0  Edge5.Counter.Bump()  Program.cs:15
+=== #1  breakpoint Program.cs:15  (thread 1659, 2026-11-27T18:53:27.2738415-05:00)
+#0  Edge5.Counter.Bump()  Program.cs:15  [f1]
      this = {"$type":"Edge5.Counter","Count":1,"Label":"ctr"}
      total = 6
      overflow = false
-#1  Edge5.Program.Main()  Program.cs:46
+#1  Edge5.Program.Main()  Program.cs:46  [f2]
 threads:
-     * 2888 : Edge5.Counter.Bump()  Program.cs:15
-       2901 : (no managed frames)
-       2900 : (no managed frames)
+       1672 : (no managed frames)
+     * 1659 : Edge5.Counter.Bump()  Program.cs:15
+       1671 : (no managed frames)
 
-=== #2  breakpoint Program.cs:27  (thread 2888, 2026-11-25T10:47:14.2493112-05:00)
-#0  Edge5.Util.Echo()  Program.cs:27
+=== #2  breakpoint Program.cs:27  (thread 1659, 2026-11-27T18:53:27.3484138-05:00)
+#0  Edge5.Util.Echo()  Program.cs:27  [f3]
      value = {"$type":"Edge5.Pair","Left":1,"Right":"one"}
      history = [{"$type":"Edge5.Pair","Left":1,"Right":"one"}]
      copy = {"$type":"Edge5.Pair","Left":1,"Right":"one"}
-#1  Edge5.Program.Main()  Program.cs:50
+#1  Edge5.Program.Main()  Program.cs:50  [f2]
 threads:
-     * 2888 : Edge5.Util.Echo()  Program.cs:27
-       2901 : (no managed frames)
-       2900 : (no managed frames)
+       1672 : (no managed frames)
+     * 1659 : Edge5.Util.Echo()  Program.cs:27
+       1671 : (no managed frames)
 
-=== #3  breakpoint Program.cs:35  (thread 2888, 2026-11-25T10:47:14.2553505-05:00)
-#0  Edge5.Util.Squares() [iterator]  Program.cs:35
+=== #3  breakpoint Program.cs:35  (thread 1659, 2026-11-27T18:53:27.3552762-05:00)
+#0  Edge5.Util.Squares() [iterator]  Program.cs:35  [f4]
      n = 3
      i = 0
      sq = 0
-#1  Edge5.Program.Main()  Program.cs:51
+#1  Edge5.Program.Main()  Program.cs:51  [f2]
 threads:
-     * 2888 : Edge5.Util.Squares() [iterator]  Program.cs:35
-       2901 : (no managed frames)
-       2900 : (no managed frames)
+       1672 : (no managed frames)
+     * 1659 : Edge5.Util.Squares() [iterator]  Program.cs:35
+       1671 : (no managed frames)
 
-=== #4  breakpoint Program.cs:35  (thread 2888, 2026-11-25T10:47:14.2616913-05:00)
-#0  Edge5.Util.Squares() [iterator]  Program.cs:35
+=== #4  breakpoint Program.cs:35  (thread 1659, 2026-11-27T18:53:27.3593566-05:00)
+#0  Edge5.Util.Squares() [iterator]  Program.cs:35  [f4]
      n = 3
      i = 1
      sq = 1
-#1  Edge5.Program.Main()  Program.cs:51
+#1  Edge5.Program.Main()  Program.cs:51  [f2]
 threads:
-     * 2888 : Edge5.Util.Squares() [iterator]  Program.cs:35
-       2901 : (no managed frames)
-       2900 : (no managed frames)
+       1672 : (no managed frames)
+     * 1659 : Edge5.Util.Squares() [iterator]  Program.cs:35
+       1671 : (no managed frames)
